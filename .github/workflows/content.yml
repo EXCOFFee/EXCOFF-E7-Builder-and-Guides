@@ -1,0 +1,55 @@
+name: Game content
+
+on:
+  schedule:
+    # 06:00 UTC: tres horas después del data:sync del servidor
+    - cron: '0 6 * * *'
+  workflow_dispatch:
+
+jobs:
+  effects:
+    name: Buff and debuff data
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - run: node web/scripts/generate-hero-effects.mjs
+
+      # Los cambios se proponen en un PR; nunca se publican solos
+      - name: Open pull request
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add web/src/data web/public/images/buff
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git checkout -b chore/hero-effects
+          git commit -m 'chore(data): update hero buff and debuff data'
+          git push --force origin chore/hero-effects
+          if [ -z "$(gh pr list --head chore/hero-effects --json number --jq '.[].number')" ]; then
+            gh pr create --base main --head chore/hero-effects \
+              --title 'chore(data): update hero buff and debuff data' \
+              --body 'Generado por web/scripts/generate-hero-effects.mjs desde CeciliaBot.'
+          fi
+
+  check:
+    name: Site is complete
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - run: node web/scripts/qa/check-content.mjs
