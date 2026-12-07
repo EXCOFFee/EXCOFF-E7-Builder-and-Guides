@@ -9,10 +9,15 @@ export default function AuthCallbackPage() {
     const router = useRouter();
     const searchParams = useSearchParams();
     const [error, setError] = useState<string | null>(null);
-    // The code works only once: avoid a second exchange if the effect runs twice (React Strict Mode)
-    const exchanged = useRef(false);
+    // Run once. The effect fires again when the code is removed from the URL (Next.js syncs
+    // searchParams with replaceState) and in Strict Mode; a second run would see no code,
+    // report an error and send the signed-in user back to /login.
+    const handled = useRef(false);
 
     useEffect(() => {
+        if (handled.current) return;
+        handled.current = true;
+
         const code = searchParams.get('code');
         const failWith = (message: string) => {
             setError(message);
@@ -27,9 +32,6 @@ export default function AuthCallbackPage() {
             failWith('No se recibió el código de inicio de sesión.');
             return;
         }
-        if (exchanged.current) return;
-        exchanged.current = true;
-
         // Remove the code from the address bar and history before using it
         window.history.replaceState(null, '', window.location.pathname);
 
