@@ -288,6 +288,24 @@
             }
         }
     },
+    "All-Rounder Wanda": {
+        "_name": "All-Rounder Wanda",
+        "skills": {
+            "S1": {
+                "name": "Ponto fraco",
+                "description": "Dispara uma flecha no inimigo e diminui a Prontidão de Combate dele em 15%. Quando o inimigo está marcado como alvo, o dano causado aumenta."
+            },
+            "S2": {
+                "name": "Mira firme",
+                "description": "No início de cada turno, tem 100% de chance de marcar um inimigo aleatório como alvo por 2 turnos."
+            },
+            "S3": {
+                "name": "Um tiro, uma morte",
+                "description": "Ataca os pontos vitais do inimigo, com 100% de chance de atordoar e diminuir a Velocidade por 2 turnos.",
+                "soulburn_effect": "Ignora a Resistência a Efeitos."
+            }
+        }
+    },
     "Ambitious Tywin": {
         "_name": "Ambitious Tywin",
         "skills": {
@@ -1113,6 +1131,60 @@
             "S3": {
                 "name": "Artes da espada sem limites",
                 "description": "Ataca o inimigo com uma espada, dissipando todos os efeitos positivos antes de diminuir a Defesa e a Velocidade por 2 turnos. Aumenta a Eficácia deste ataque em 50% e o dano causado aumenta proporcionalmente à Vida máxima do conjurador."
+            }
+        }
+    },
+    "Bunny Girl Great Detective Moro": {
+        "_name": "Bunny Girl Great Detective Moro",
+        "skills": {
+            "S1": {
+                "name": "Revista surpresa",
+                "description": "Ataca o inimigo com uma bolsa e tem 90% de chance de conceder furtividade ao conjurador por 1 turno."
+            },
+            "S2": {
+                "name": "Jogada da grande detetive",
+                "description": "Analisa o inimigo, concede a todos os aliados o efeito positivo Plano secreto de acordo com a classe do alvo e imunidade por 2 turnos, e depois aumenta a Prontidão de Combate deles em 25%.",
+                "soulburn_effect": "Concede o efeito positivo Plano secreto (Superior)."
+            },
+            "S3": {
+                "name": "Pego no flagra!",
+                "description": "Ataca o inimigo com movimentos ágeis, dissipa todos os efeitos positivos e aplica restrição, amarra e silêncio por 2 turnos. Aumenta a Prontidão de Combate do conjurador em 50%."
+            }
+        }
+    },
+    "Bunny Girl Mafia Yufine": {
+        "_name": "Bunny Girl Mafia Yufine",
+        "skills": {
+            "S1": {
+                "name": "Iniciação",
+                "description": "Ataca o inimigo disparando uma arma sem parar. O dano causado aumenta proporcionalmente à Vida máxima do conjurador. Penetra a Defesa do alvo e não pode gerar acerto crítico nem golpe pesado. Quando usada no turno do conjurador, se ele tiver determinação, ativa Acerto de contas como ataque extra.\nAcerto de contas: Saca uma arma escondida e ataca todos os inimigos. O dano causado aumenta proporcionalmente à Vida máxima do conjurador. Penetra a Defesa do alvo e não pode gerar acerto crítico nem golpe pesado.",
+                "soulburn_effect": "Concede um ataque extra com a mesma habilidade."
+            },
+            "S2": {
+                "name": "Carisma",
+                "description": "No início da primeira batalha, ganha 60 de Espírito de luta. Quando um aliado é atacado, se o dano esperado equivaler a 20% ou mais da Vida máxima, consome 10 de Espírito de luta e concede 50% de redução de dano. Quando um aliado morre, concede determinação ao conjurador e aumenta a Prontidão de Combate em 50%."
+            },
+            "S3": {
+                "name": "Dividendo especial",
+                "description": "Dissipa dois efeitos negativos de um aliado e do conjurador e concede Aumentar Ataque e Aumentar Defesa por 2 turnos. Aumenta a Prontidão de Combate do aliado em 50%."
+            }
+        }
+    },
+    "Bunny Girl Maid Cecilia": {
+        "_name": "Bunny Girl Maid Cecilia",
+        "skills": {
+            "S1": {
+                "name": "Condenação",
+                "description": "Ataca o inimigo com uma faca enorme e recupera a Vida de todos os aliados proporcionalmente à Vida máxima do conjurador. No turno do conjurador, ganha 20 de Espírito de luta.",
+                "soulburn_effect": "Ativa Dever de empregada no lugar de Condenação.\nDever de empregada: Dissipa um efeito negativo de todos os aliados e recupera Vida proporcionalmente à Vida máxima do conjurador. Com 50 ou mais de Espírito de luta, a Queima de Alma não custa Alma."
+            },
+            "S2": {
+                "name": "Paciência silenciosa",
+                "description": "Quando a Vida de um aliado diminui, ganha Espírito de luta proporcionalmente à quantidade perdida. No fim do turno de qualquer unidade, com 50 ou mais de Espírito de luta, aumenta a Prontidão de Combate do conjurador em 50%; com o Espírito de luta cheio, dissipa todos os efeitos negativos do conjurador e reinicia a recarga das habilidades."
+            },
+            "S3": {
+                "name": "Banquete final",
+                "description": "Ataca todos os inimigos, dissipa dois efeitos positivos e depois diminui a Prontidão de Combate entre 20% e 40%. Consome todo o Espírito de luta. Aumenta a Prontidão de Combate do conjurador em 50%. Quer o ataque acerte ou não, causa dano adicional proporcional à Vida máxima do conjurador, que aumenta conforme o Espírito de luta consumido."
             }
         }
     },
@@ -3147,6 +3219,24 @@
             "S3": {
                 "name": "Prece de réquiem",
                 "description": "Dissipa dois efeitos negativos de todos os aliados oferecendo uma prece para banir o mal e concede ignorar divisão por 3 turnos e imunidade por 2 turnos, depois aumenta a Prontidão de Combate em 20%."
+            }
+        }
+    },
+    "Jack-O": {
+        "_name": "Jack-O",
+        "skills": {
+            "S1": {
+                "name": "Arremesso de servo",
+                "description": "Ataca o inimigo com um servo, com 40% de chance de atordoar por 1 turno. Após atacar no turno do conjurador, se o alvo tiver um efeito negativo, ativa Ataque de poeira como ataque extra.\nAtaque de poeira: Ataca o inimigo lançando-o para o alto e concede furtividade ao conjurador por 1 turno.",
+                "soulburn_effect": "Aumenta a chance do efeito para 100%."
+            },
+            "S2": {
+                "name": "Doces ou travessuras",
+                "description": "No início da batalha, concede Corrente de Quíron ao aliado da fileira de trás por 2 turnos. Depois que um aliado ataca, se o alvo tiver um efeito negativo, aumenta a Prontidão de Combate do conjurador em 30%. Este efeito é ativado após todos os efeitos do atacante e só pode ser ativado uma vez a cada 3 turnos."
+            },
+            "S3": {
+                "name": "Elyson Driver eterno",
+                "description": "Aumenta o Ataque do conjurador por 2 turnos e depois ataca o inimigo engolindo-o com uma abóbora de Halloween. Ao derrotar o inimigo, aumenta a Prontidão de Combate de todos os aliados em 20% e concede um turno extra ao conjurador. Penetra 50% da Defesa do alvo. Se o alvo tiver um efeito negativo, o dano causado aumenta."
             }
         }
     },
@@ -6889,6 +6979,78 @@
                 "name": "Curve-se diante de mim",
                 "description": "Ataca o inimigo, dissipando dois efeitos positivos antes de silenciar por 1 turno e diminuir a Prontidão de Combate em 40%. Concede deificação ao conjurador por 3 turnos. Penetra 100% da Defesa do alvo e não pode causar acerto crítico. Quando o alvo é um herói, o dano causado aumenta proporcionalmente à Vida atual do alvo.",
                 "soulburn_effect": "Ignora a Resistência a Efeitos."
+            }
+        }
+    },
+    "ae-GISELLE": {
+        "_name": "ae-GISELLE",
+        "skills": {
+            "S1": {
+                "name": "Luz crescente",
+                "description": "Ataca o inimigo e aumenta em 15% a Prontidão de Combate do aliado com o maior Ataque, exceto o conjurador. O dano causado aumenta proporcionalmente à proporção de Vida atual do alvo.",
+                "soulburn_effect": "Aumenta o dano causado."
+            },
+            "S2": {
+                "name": "Sabedoria linguística",
+                "description": "Amplifica em 50% o efeito dos aumentos de Prontidão de Combate que o conjurador recebe. No início do turno, tem 100% de chance de dissipar um efeito negativo."
+            },
+            "S3": {
+                "name": "Moldura de luz",
+                "description": "Ataca o inimigo com luz e depois aumenta o Ataque do conjurador e do aliado com o maior Ataque, exceto o conjurador, por 2 turnos. Se o inimigo não for um monstro de elite ou chefe, ignora efeitos de divisão de dano. Ao derrotar o inimigo, concede um turno extra ao conjurador."
+            }
+        }
+    },
+    "ae-KARINA": {
+        "_name": "ae-KARINA",
+        "skills": {
+            "S1": {
+                "name": "Exposto!",
+                "description": "Ataca o inimigo com socos, com 75% de chance de diminuir a Defesa por 1 turno. O dano causado aumenta proporcionalmente à Defesa do conjurador.",
+                "soulburn_effect": "Aumenta a chance do efeito para 100% e diminui a Defesa do alvo por 2 turnos."
+            },
+            "S2": {
+                "name": "Soco foguete",
+                "description": "Quando a Vida de um aliado, exceto o conjurador, fica em 50% ou menos após ser atacado, aumenta a Prontidão de Combate do conjurador em 50% e ativa Deixa comigo!. Só pode ser ativada uma vez a cada 3 turnos.\nDeixa comigo!: Aumenta a Defesa do conjurador por 2 turnos e concede uma barreira a todos os aliados por 2 turnos. A força da barreira aumenta proporcionalmente à Defesa do conjurador."
+            },
+            "S3": {
+                "name": "Vou te mandar pelos ares!",
+                "description": "Ataca o inimigo esmagando-o com o punho, diminui a Defesa por 2 turnos e depois aumenta a Velocidade do conjurador por 2 turnos. Se o ataque acertar, causa a todos os inimigos dano adicional proporcional à Defesa do conjurador. O dano causado aumenta proporcionalmente à Defesa do conjurador."
+            }
+        }
+    },
+    "ae-NINGNING": {
+        "_name": "ae-NINGNING",
+        "skills": {
+            "S1": {
+                "name": "SSAMBEAR",
+                "description": "Ataca o inimigo com SSAMBEAR, com 40% de chance de atordoar por 1 turno. Após atacar, se o alvo estiver atordoado, aumenta a Prontidão de Combate do conjurador em 20%.",
+                "soulburn_effect": "Aumenta a chance do efeito para 100%."
+            },
+            "S2": {
+                "name": "Efeito borboleta",
+                "description": "Ataca o inimigo e diminui a Prontidão de Combate dele em 30%. Aumenta o Ataque do aliado com o maior Ataque, exceto o conjurador, por 2 turnos e aumenta a Prontidão de Combate dele em 30%."
+            },
+            "S3": {
+                "name": "Invasão de sistema",
+                "description": "Hackeia todos os inimigos, aplica inversão de barreira e dissipa dois efeitos positivos, e depois aumenta a Prontidão de Combate do conjurador em 50%. Se o alvo tiver uma barreira, o aumento de Prontidão de Combate é dobrado."
+            }
+        }
+    },
+    "ae-WINTER": {
+        "_name": "ae-WINTER",
+        "skills": {
+            "S1": {
+                "name": "Corte rápido",
+                "description": "Ataca o inimigo com uma espada e tem 40% de chance de atordoar por 1 turno.",
+                "soulburn_effect": "Aumenta a chance do efeito para 100%."
+            },
+            "S2": {
+                "name": "Next Level",
+                "description": "No início da batalha e no fim do turno, concede furtividade por 1 turno. Depois que um inimigo usa uma habilidade que não é de ataque, dissipa todos os efeitos negativos do conjurador e ativa Subir de nível. A dissipação de efeitos negativos e Subir de nível só podem ser ativados uma vez a cada 2 turnos.\nSubir de nível: Concede imunidade ao conjurador por 2 turnos e reinicia completamente a recarga de Black Out."
+            },
+            "S3": {
+                "name": "Black Out",
+                "description": "Ataca o inimigo com várias armas, atordoa por 2 turnos e aumenta a Prontidão de Combate do conjurador em 50%. Um acerto crítico causa 5.000 de dano fixo adicional. O dano fixo aumenta em 5.000 cada vez que esta habilidade é usada, acumulando até 3 vezes."
             }
         }
     }

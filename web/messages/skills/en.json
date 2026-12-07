@@ -288,6 +288,24 @@
             }
         }
     },
+    "All-Rounder Wanda": {
+        "_name": "All-Rounder Wanda",
+        "skills": {
+            "S1": {
+                "name": "Weak Point",
+                "description": "Shoots an arrow at the enemy, decreasing Combat Readiness by 15%. When the enemy is targeted, increases damage dealt."
+            },
+            "S2": {
+                "name": "Steady Aim",
+                "description": "Has a 100% chance to target a random enemy for 2 turns at the beginning of each turn."
+            },
+            "S3": {
+                "name": "One Shot, One Kill",
+                "description": "Attacks the enemy's vital points, with a 100% chance to stun and decrease Speed for 2 turns.",
+                "soulburn_effect": "Ignores Effect Resistance."
+            }
+        }
+    },
     "Ambitious Tywin": {
         "_name": "Ambitious Tywin",
         "skills": {
@@ -1113,6 +1131,60 @@
             "S3": {
                 "name": "Limitless Sword Arts",
                 "description": "Attacks the enemy with a sword, dispelling all buffs before decreasing Defense and Speed for 2 turns. Increases Effectiveness of this attack by 50% and damage dealt increases proportional to the caster's max Health."
+            }
+        }
+    },
+    "Bunny Girl Great Detective Moro": {
+        "_name": "Bunny Girl Great Detective Moro",
+        "skills": {
+            "S1": {
+                "name": "Surprise Search",
+                "description": "Attacks the enemy with a bag, and has a 90% chance to grant stealth to the caster for 1 turn."
+            },
+            "S2": {
+                "name": "Great Detective's Move",
+                "description": "Analyzes the enemy, granting secret plan buff to all allies based on the target's class and granting immunity to all allies for 2 turns before increasing Combat Readiness by 25%.",
+                "soulburn_effect": "Grants secret plan buff (Greater)."
+            },
+            "S3": {
+                "name": "Busted!",
+                "description": "Attacks the enemy with agile movements, dispelling all buffs and inflicting restrict, bind, and silence for 2 turns. Increases Combat Readiness of the caster by 50%."
+            }
+        }
+    },
+    "Bunny Girl Mafia Yufine": {
+        "_name": "Bunny Girl Mafia Yufine",
+        "skills": {
+            "S1": {
+                "name": "Initiation",
+                "description": "Attacks the enemy by continuously firing a gun. Damage dealt increases proportional to the caster's max Health. Penetrates the target's Defense, and cannot trigger a critical hit or a heavy blow. When used on the caster's turn, if the caster is granted determination, activates Settlement as an extra attack.\nSettlement: Draws a hidden weapon and attacks all enemies. Damage dealt increases proportional to the caster's max Health. Penetrates the target's Defense, and cannot trigger a critical hit or a heavy blow.",
+                "soulburn_effect": "Grants an extra attack with the same skill."
+            },
+            "S2": {
+                "name": "Charisma",
+                "description": "At the start of the first battle, gains 60 Fighting Spirit. When an ally is attacked, if expected damage suffered is equivalent to 20% or more of max Health, consumes 10 Fighting Spirit, granting 50% damage reduction. When an ally dies, grants determination to the caster and increases Combat Readiness by 50%."
+            },
+            "S3": {
+                "name": "Special Dividend",
+                "description": "Dispels two debuffs from an ally and the caster, and grants increased Attack and increased Defense for 2 turns. Increases Combat Readiness of the ally by 50%"
+            }
+        }
+    },
+    "Bunny Girl Maid Cecilia": {
+        "_name": "Bunny Girl Maid Cecilia",
+        "skills": {
+            "S1": {
+                "name": "Condemnation",
+                "description": "Attacks the enemy with a huge knife, and recovers Health of all allies proportional to the  caster's max Health. When it is the caster's turn, gains 20 Fighting Spirit",
+                "soulburn_effect": "Activates Maid's Duty instead of Condemnation.\nMaid's Duty: Dispels one debuff from all allies and recovers Health proportional to the caster's max Health. When Fighting Spirit is 50 or more, does not cost any Soul to activate Soulburn."
+            },
+            "S2": {
+                "name": "Silent Patience",
+                "description": "When an ally's Health decreases, gains Fighting Spirit proportional to the amount decreased. At the end of someone's turn, when Fighting Spirit is 50 or more, increases Combat Readiness of the caster by 50%, and when Fighting Spirit is full, dispels all debuffs from the caster and resets skill cooldowns."
+            },
+            "S3": {
+                "name": "Final Feast",
+                "description": "Attacks all enemies, dispelling two buffs before decreasing Combat Readiness by an amount between 20% and 40%. Consumes all Fighting Spirit. Increases Combat Readiness of the caster by 50%. Regardless of whether the attack hits, deals additional damage proportional to the caster's max Health, and increases additional damage proportional to the amount of consumed Fighting Spirit."
             }
         }
     },
@@ -3147,6 +3219,24 @@
             "S3": {
                 "name": "Requiem Prayer",
                 "description": "Dispels two debuffs from all allies by offering a prayer to banish evil, and grants ignore sharing for 3 turns and immunity for 2 turns before increasing Combat Readiness by 20%."
+            }
+        }
+    },
+    "Jack-O": {
+        "_name": "Jack-O",
+        "skills": {
+            "S1": {
+                "name": "Throw Servant",
+                "description": "Attacks the enemy with a servant, with a 40% chance to stun for 1 turn. After attacking on the caster's turn, when the target has a debuff, activates Dust Attack as an extra attack.\nDust Attack: Attacks the enemy by throwing them into the air, granting stealth to the caster for 1 turn.",
+                "soulburn_effect": "Increase effect chance to 100%."
+            },
+            "S2": {
+                "name": "Trick-or-Treat",
+                "description": "At the start of the battle, grants Chain of Chiron to the ally in the back row for 2 turns. After an ally attacks, when the target has a debuff, increasing Combat Readiness of the caster by 30%. This effect is activated after all of the attacker's effects have occurred, and can only be activated once every 3 turns."
+            },
+            "S3": {
+                "name": "Forever Elyson Driver",
+                "description": "Increases Attack of the caster for 2 turns, before attacking the enemy by swallowing them with a jack-o'-lantern. When the enemy is defeated increases Combat Readiness of all allies by 20% and grants an extra turn to the caster. Penetrates the target's Defense by 50%. When the target has a debuff, damage dealt increases."
             }
         }
     },
@@ -6889,6 +6979,78 @@
                 "name": "Bow Down Before Me",
                 "description": "Attacks the enemy, dispelling two buffs before silencing for 1 turn and decreasing Combat Readiness by 40%. Grants deify to the caster for 3 turns. Penetrates the target's Defense by 100% and cannot trigger a critical hit. When the target is a Hero, damage dealt increases proportional to the target's current Health.",
                 "soulburn_effect": "Ignores Effect Resistance."
+            }
+        }
+    },
+    "ae-GISELLE": {
+        "_name": "ae-GISELLE",
+        "skills": {
+            "S1": {
+                "name": "Surging Light",
+                "description": "Attacks the enemy, and increases Combat Readiness of the ally with the highest Attack except for the caster by 15%. Damage dealt increases proportional to the target's current Health ratio.",
+                "soulburn_effect": "Increases damage dealt."
+            },
+            "S2": {
+                "name": "Linguistic Wisdom",
+                "description": "Amplifies the effect of Combat Readiness increases the caster receives by 50%. At the start of the turn, has a 100% chance to dispel one debuff."
+            },
+            "S3": {
+                "name": "Frame of Light",
+                "description": "Attacks the enemy with light, before increasing Attack of the caster and the ally with the highest Attack except for the caster for 2 turns. When the enemy is not an Elite or Boss monster, damage sharing effects are ignored. When the enemy is defeated, grants an extra turn to the caster."
+            }
+        }
+    },
+    "ae-KARINA": {
+        "_name": "ae-KARINA",
+        "skills": {
+            "S1": {
+                "name": "Exposed!",
+                "description": "Attacks the enemy by punching them, with a 75% chance to decrease Defense for 1 turn. Damage dealt increases proportional to the caster's Defense.",
+                "soulburn_effect": "Increase effect chance to 100% and decrease Defense of the target for 2 turns."
+            },
+            "S2": {
+                "name": "Rocket Punch",
+                "description": "When Health of an ally except for the caster is 50% or less after being attacked, increases Combat Readiness of the caster by 50% and activates Leave It To Me!. Can only be activated once every 3 turns.\nLeave It To Me!: Increases Defense of the caster for 2 turns, and grants a barrier to all allies for 2turns. Barrier strength increases proportional to the caster's Defense."
+            },
+            "S3": {
+                "name": "I'll Blow You Away!",
+                "description": "Attacks the enemy by slamming them with a fist, decreasing Defense for 2 turns, before increasing Speed of the caster for 2turns. A successful attack will deal additional damage proportional to the caster's Defense to all enemies. Damage dealt increases proportional to the caster's Defense."
+            }
+        }
+    },
+    "ae-NINGNING": {
+        "_name": "ae-NINGNING",
+        "skills": {
+            "S1": {
+                "name": "SSAMBEAR",
+                "description": "Attacks the enemy with SSAMBEAR, with a 40% chance to stun for 1 turn. After attacking, when the target is stunned, increases Combat Readiness of the caster by 20%.",
+                "soulburn_effect": "Increases effect chance to 100%."
+            },
+            "S2": {
+                "name": "Butterfly Effect",
+                "description": "Attacks the enemy, decreasing Combat Readiness by 30%. Increases Attack of the ally with the highest Attack except for the caster for 2 turns and increases Combat Readiness by 30%."
+            },
+            "S3": {
+                "name": "System Hacking",
+                "description": "Hacks all enemies, inflicting barrier inversion and dispelling two buffs, before increasing Combat Readiness of the caster by 50%. When the target is granted a barrier, Combat Readiness increase amount is doubled."
+            }
+        }
+    },
+    "ae-WINTER": {
+        "_name": "ae-WINTER",
+        "skills": {
+            "S1": {
+                "name": "Rapid Cut",
+                "description": "Attacks the enemy with a sword and has a 40% chance to stun for 1 turn.",
+                "soulburn_effect": "Increase effect chance to 100%."
+            },
+            "S2": {
+                "name": "Next Level",
+                "description": "At the start of the battle and at the end of the turn, grants stealth for 1 turn. After an enemy uses a non-attack skill, dispels all debuffs from the caster and activates Level Up. The debuff dispelling effect and Level Up can only be activated once every 2 turns.\nLevel Up: Grants Immunity to the caster for 2 turns and fully resets skill cooldown of Black Out."
+            },
+            "S3": {
+                "name": "Black Out",
+                "description": "Attack the enemy with various weapons and stuns for 2 turns, and increase Combat Readiness of the caster by 50%. A critical hit will deal an additional 5000 fixed damage. Increase fixed damage by 5000 every time this skill is used, stacking up to 3 times."
             }
         }
     }

@@ -16,6 +16,9 @@ class SyncFribbelsDataTest extends TestCase
 {
     use RefreshDatabase;
 
+    /** CeciliaBot responses for the next fakeFribbels(); anything else answers 404. */
+    private array $cecilia = [];
+
     private function fribbelsHero(string $id, string $name, array $overrides = []): array
     {
         return array_replace_recursive([
@@ -31,10 +34,11 @@ class SyncFribbelsDataTest extends TestCase
 
     private function fakeFribbels(array $heroes, array $artifacts = []): void
     {
-        Http::fake([
+        Http::preventStrayRequests();
+        Http::fake(array_merge([
             '*herodata.json' => Http::response($heroes),
             '*artifactdata.json' => Http::response($artifacts),
-        ]);
+        ], $this->cecilia, ['*' => Http::response([], 404)]));
     }
 
     private function existingHero(string $code, string $name, array $overrides = []): Hero
@@ -130,5 +134,114 @@ class SyncFribbelsDataTest extends TestCase
         $this->assertSame('a0247', $artifact->code);
         $this->assertStringStartsWith('Increases Attack by 20%.', $artifact->description);
         $this->assertStringEndsWith('art0247_fu.png', $artifact->image_url);
+    }
+
+    private function genericArtifact(string $name, string $code, string $role = '', int $rarity = 5): array
+    {
+        return ['code' => $code, 'name' => $name, 'rarity' => $rarity, 'role' => $role];
+    }
+
+    public function test_artifacts_sharing_a_code_are_all_created_and_do_not_overwrite_each_other(): void
+    {
+        $this->fakeFribbels([], [
+            'First Relic' => $this->genericArtifact('First Relic', 'efz01', 'ranger'),
+            'Second Relic' => $this->genericArtifact('Second Relic', 'efz01'),
+        ]);
+
+        $this->artisan('data:sync', ['--artifacts-only' => true])->assertSuccessful();
+        $this->artisan('data:sync', ['--artifacts-only' => true])->assertSuccessful();
+
+        $this->assertSame('ranger', Artifact::where('slug', 'first-relic')->firstOrFail()->class);
+        $this->assertSame('efz01-second-relic', Artifact::where('slug', 'second-relic')->firstOrFail()->code);
+    }
+
+    public function test_renamed_artifact_with_a_unique_code_is_not_duplicated(): void
+    {
+        Artifact::create(['code' => 'efz02', 'name' => 'Old Name', 'slug' => 'old-name', 'class' => 'mage', 'rarity' => 5]);
+        $this->fakeFribbels([], ['New Name' => $this->genericArtifact('New Name', 'efz02')]);
+
+        $this->artisan('data:sync', ['--artifacts-only' => true])->assertSuccessful();
+
+        $this->assertDatabaseMissing('artifacts', ['slug' => 'new-name']);
+        $this->assertSame('mage', Artifact::where('slug', 'old-name')->firstOrFail()->class);
+    }
+
+    public function test_known_duplicate_spelling_is_ignored(): void
+    {
+        $this->fakeFribbels([], ['Elegiac Candles' => $this->genericArtifact('Elegiac Candles', 'efr25')]);
+
+        $this->artisan('data:sync', ['--artifacts-only' => true])->assertSuccessful();
+
+        $this->assertDatabaseMissing('artifacts', ['slug' => 'elegiac-candles']);
+    }
+
+    public function test_new_artifact_gets_image_and_description_from_cecilia_bot(): void
+    {
+        $this->cecilia = [
+            '*getList?list=artifact' => Http::response([['_id' => 'new-relic', 'id' => 'art9999', 'name' => 'New Relic']]),
+            '*getItem?list=artifact&id=new-relic' => Http::response([
+                'description' => '**Increases Attack** by {{variable}}.', 'values' => [[0.006, 0.012]],
+            ]),
+            '*art9999_fu.png' => Http::response(''),
+        ];
+        $this->fakeFribbels([], ['New Relic' => $this->genericArtifact('New Relic', 'efz03', 'knight')]);
+
+        $this->artisan('data:sync', ['--artifacts-only' => true])->assertSuccessful();
+
+        $artifact = Artifact::where('slug', 'new-relic')->firstOrFail();
+        $this->assertSame('Increases Attack by 12%.', $artifact->description);
+        $this->assertStringEndsWith('art9999_fu.png', $artifact->image_url);
+        $this->assertSame($artifact->image_url, $artifact->icon);
+    }
+
+    public function test_new_hero_gets_skill_texts_matched_by_game_code(): void
+    {
+        $this->cecilia = [
+            '*getList?list=hero' => Http::response([['_id' => 'brandnew', 'id' => 'c9999', 'name' => 'Brand New']]),
+            '*getItem?list=hero&id=brandnew' => Http::response(['skills' => [[
+                'skill' => 1, 'name' => 'Slash', 'description' => 'Has a {{variable}} chance to **stun**.',
+                'values' => [[0.035, 0.005, 0.01]], 'cooldown' => 3,
+                'soulburn' => true, 'soul_requirement' => 10, 'soul_description' => 'Grants an extra turn.',
+            ]]]),
+        ];
+        $this->fakeFribbels(['Brand New' => $this->fribbelsHero('brand-new', 'Brand New')]);
+
+        $this->artisan('data:sync', ['--heroes-only' => true])->assertSuccessful();
+
+        $skill = Hero::where('code', 'brand-new')->firstOrFail()->skills['S1'];
+        $this->assertSame('Has a 50% chance to stun.', $skill['description']);
+        $this->assertSame('Grants an extra turn.', $skill['soulburn_effect']);
+        $this->assertSame(1.1, $skill['rate']);
+    }
+
+    public function test_cecilia_bot_never_replaces_existing_skill_text(): void
+    {
+        $hero = $this->existingHero('test-hero', 'Test Hero');
+        $this->cecilia = [
+            '*getList?list=hero' => Http::response([['_id' => 'test-hero', 'id' => 'c9999', 'name' => 'Test Hero']]),
+            '*getItem?list=hero&id=test-hero' => Http::response(['skills' => [
+                ['skill' => 1, 'name' => 'Other', 'description' => 'Other text'],
+            ]]),
+        ];
+        $this->fakeFribbels([]);
+
+        $this->artisan('data:sync', ['--heroes-only' => true])->assertSuccessful();
+
+        $this->assertSame('Curated text', $hero->refresh()->skills['S1']['description']);
+    }
+
+    public function test_sync_succeeds_when_cecilia_bot_is_down(): void
+    {
+        $this->cecilia = ['*cecilia-bot-api*' => Http::response('', 500)];
+        $this->fakeFribbels(['Brand New' => $this->fribbelsHero('brand-new', 'Brand New')]);
+
+        $this->artisan('data:sync', ['--heroes-only' => true])->assertSuccessful();
+
+        $this->assertDatabaseHas('heroes', ['code' => 'brand-new']);
+    }
+
+    public function test_text_with_an_unknown_value_is_left_empty(): void
+    {
+        $this->assertNull(\App\Support\CeciliaBot::text('Deals {{variable}}.', [], fn (array $l) => end($l)));
     }
 }
