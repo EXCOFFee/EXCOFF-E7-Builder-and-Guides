@@ -9,6 +9,8 @@ use App\Models\Hero;
 use App\Models\UserBuild;
 use App\Models\News;
 use App\Support\BuildCache;
+use App\Support\CeciliaBot;
+use App\Support\CeciliaBotEnricher;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Log;
@@ -71,6 +73,12 @@ class SyncFribbelsData extends Command
      */
     private const SKIP_FRIBBELS_STATS = ['diene'];
 
+    /** Fribbels entries that repeat another artifact under a different spelling. */
+    private const ARTIFACT_ALIASES = ['elegiac-candles'];
+
+    /** Fribbels code => how many different artifacts use it */
+    private array $codeUses = [];
+
     /** Héroes cuyos datos de juego cambiaron en esta corrida: id => [name, slug, image_url] */
     private array $changedHeroes = [];
 
@@ -99,6 +107,8 @@ class SyncFribbelsData extends Command
             $this->syncArtifacts($force);
             $this->syncCustomArtifacts();
         }
+
+        $this->completeFromCeciliaBot($syncHeroes, $syncArtifacts);
 
         $this->newLine();
         $this->info('✅ Synchronization complete!');
@@ -434,13 +444,26 @@ class SyncFribbelsData extends Command
 
             $created = 0;
             $updated = 0;
+            $failed = 0;
+
+            $this->codeUses = collect($artifactsData)
+                ->unique(fn ($a) => Str::slug($a['name'] ?? ''))
+                ->countBy(fn ($a) => (string) ($a['code'] ?? ''))
+                ->all();
 
             foreach ($artifactsData as $artifactData) {
-                $result = $this->upsertArtifact($artifactData);
+                // One bad record must not abort the rest of the sync
+                try {
+                    $result = $this->upsertArtifact($artifactData);
+                } catch (\Throwable $e) {
+                    $result = 'failed';
+                    report($e);
+                }
 
                 match ($result) {
                     'created' => $created++,
                     'updated' => $updated++,
+                    'failed' => $failed++,
                     default => null,
                 };
 
@@ -449,7 +472,7 @@ class SyncFribbelsData extends Command
 
             $bar->finish();
             $this->newLine();
-            $this->info("Artifacts: {$created} created, {$updated} updated");
+            $this->info("Artifacts: {$created} created, {$updated} updated, {$failed} failed");
 
         } catch (\Exception $e) {
             $this->error('Error syncing artifacts: ' . $e->getMessage());
@@ -469,33 +492,71 @@ class SyncFribbelsData extends Command
             return 'skipped';
         }
 
-        // Map class
-        $artifactClass = strtolower($data['role'] ?? $data['class'] ?? 'warrior');
-        $artifactClass = self::CLASS_MAP[$artifactClass] ?? 'warrior';
+        $slug = Str::slug($name);
+        if (in_array($slug, self::ARTIFACT_ALIASES, true)) {
+            return 'skipped';
+        }
 
-        $artifactData = [
-            'code' => $fribbelsCode,
-            'name' => $name,
-            'slug' => Str::slug($name),
-            'class' => $artifactClass,
-            'rarity' => (int) ($data['rarity'] ?? 5),
-            'description' => $data['skill']['description'] ?? null,
-            'image_url' => $this->getArtifactImageUrl(Str::slug($name)),
-        ];
+        // Empty role = generic artifact; unknown for an existing record
+        $role = strtolower($data['role'] ?? $data['class'] ?? '');
+        $artifactClass = self::CLASS_MAP[$role] ?? null;
+        $rarity = (int) ($data['rarity'] ?? 5);
 
-        $existing = Artifact::where('code', $fribbelsCode)
-            ->orWhere('slug', Str::slug($name))
-            ->first();
+        // By slug first. Fribbels reuses codes across different artifacts, so the code only
+        // identifies a record (e.g. after a rename) when a single artifact uses it.
+        $existing = Artifact::where('slug', $slug)->first();
+        if (!$existing && ($this->codeUses[$fribbelsCode] ?? 0) === 1) {
+            $existing = Artifact::where('code', $fribbelsCode)->first();
+        }
 
         if ($existing) {
             // Fribbels has no artifact skill text and its image guess may not exist yet:
             // only refresh class and rarity, keep code/name/slug/description/image of the record
-            $existing->update(['class' => $artifactClass, 'rarity' => $artifactData['rarity']]);
+            $existing->update(array_filter(['class' => $artifactClass, 'rarity' => $rarity]));
             return 'updated';
         }
 
-        Artifact::create($artifactData);
+        Artifact::create([
+            'code' => Artifact::where('code', $fribbelsCode)->exists() ? "{$fribbelsCode}-{$slug}" : $fribbelsCode,
+            'name' => $name,
+            'slug' => $slug,
+            'class' => $artifactClass ?? 'warrior',
+            'rarity' => $rarity,
+            'image_url' => $this->getArtifactImageUrl($slug),
+        ]);
+
         return 'created';
+    }
+
+    /**
+     * Fill the texts and images Fribbels does not ship, and log what is still missing.
+     * CeciliaBot being down never fails the sync.
+     */
+    private function completeFromCeciliaBot(bool $heroes, bool $artifacts): void
+    {
+        $this->info('📥 Completing from CeciliaBot...');
+        $enricher = new CeciliaBotEnricher(new CeciliaBot());
+
+        try {
+            if ($heroes) {
+                $this->info("Skill texts filled: {$enricher->heroes()} heroes");
+            }
+            if ($artifacts) {
+                $this->info("Artifacts completed: {$enricher->artifacts()}");
+            }
+        } catch (\Throwable $e) {
+            report($e);
+            $this->warn('CeciliaBot unavailable: ' . $e->getMessage());
+        }
+
+        if ($heroes) {
+            $pending = Hero::all()->filter(fn (Hero $h) => CeciliaBotEnricher::lacksSkillText($h))->pluck('slug');
+            $this->line("Heroes without skill text ({$pending->count()}): {$pending->join(', ')}");
+        }
+        if ($artifacts) {
+            $pending = Artifact::whereNull('name_es')->pluck('slug');
+            $this->line("Artifacts without translated name ({$pending->count()}): {$pending->join(', ')}");
+        }
     }
 
     /**
@@ -510,14 +571,10 @@ class SyncFribbelsData extends Command
     }
 
     /**
-     * Get artifact image URL.
-     * Uses local Hostinger images since CeciliaBot uses different code format (art#### vs ef###).
-     * Fallback: epic7db if local not available
+     * Placeholder image for a new artifact; CeciliaBotEnricher replaces it if it does not exist.
      */
     private function getArtifactImageUrl(string $slug): string
     {
-        // Use local Hostinger images for artifacts (more reliable mapping with slug)
-        $baseUrl = config('app.url');
         return "https://epic7db.com/images/artifact/icon/{$slug}.webp";
     }
 

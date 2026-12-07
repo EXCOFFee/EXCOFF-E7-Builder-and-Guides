@@ -64,8 +64,8 @@ class Artifact extends Model
 
     /**
      * Get the artifact icon URL.
-     * Generates URL dynamically from epic7db.com based on artifact slug.
-     * Falls back to special mapping for new artifacts not yet in epic7db.
+     * Order: curated mapping, then a stored image from another host (e.g. CeciliaBot),
+     * then epic7db by slug.
      * 
      * IMPORTANT: Uses $this->slug (always English) instead of $this->name
      * because name may be overwritten with localized translation.
@@ -79,6 +79,12 @@ class Artifact extends Model
         // Check if this is a new artifact with special icon mapping
         if ($originalName && isset(self::NEW_ARTIFACT_ICONS[$originalName])) {
             return self::NEW_ARTIFACT_ICONS[$originalName];
+        }
+
+        // Stored epic7db URLs use a path that does not exist: ignore them
+        $stored = $this->attributes['image_url'] ?? null;
+        if ($stored && !str_contains($stored, 'epic7db.com')) {
+            return $stored;
         }
 
         // Use slug field which is always in English and never localized
