@@ -15,15 +15,27 @@ const ALIASES = new Set(['elegiac-candles']);
 const slug = (name) =>
     name.toLowerCase().replace(/['’.]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
+/** Reintenta los cortes de red: sin esto un timeout suelto hacia el hosting dispara una falsa alarma. */
+async function request(url, options, attempts = 4) {
+    for (let attempt = 1; ; attempt++) {
+        try {
+            return await fetch(url, { ...options, signal: AbortSignal.timeout(60000) });
+        } catch (error) {
+            if (attempt >= attempts) throw error;
+            await new Promise((resolve) => setTimeout(resolve, 15000 * attempt));
+        }
+    }
+}
+
 async function getJson(url) {
-    const res = await fetch(url, { headers: { Accept: 'application/json' }, signal: AbortSignal.timeout(60000) });
+    const res = await request(url, { headers: { Accept: 'application/json' } });
     if (!res.ok) throw new Error(`${url}: HTTP ${res.status}`);
     return res.json();
 }
 
 async function loads(url) {
     try {
-        return (await fetch(url, { method: 'HEAD', signal: AbortSignal.timeout(30000) })).ok;
+        return (await request(url, { method: 'HEAD' }, 2)).ok;
     } catch {
         return false;
     }
