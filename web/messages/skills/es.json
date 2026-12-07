@@ -288,6 +288,24 @@
             }
         }
     },
+    "All-Rounder Wanda": {
+        "_name": "All-Rounder Wanda",
+        "skills": {
+            "S1": {
+                "name": "Punto Débil",
+                "description": "Dispara una flecha al enemigo y disminuye su Presteza en un 15%. Si el enemigo está marcado como objetivo, aumenta el daño causado."
+            },
+            "S2": {
+                "name": "Puntería Firme",
+                "description": "Al inicio de cada turno, tiene un 100% de probabilidad de marcar como objetivo a un enemigo al azar por 2 turnos."
+            },
+            "S3": {
+                "name": "Un Tiro, Una Baja",
+                "description": "Ataca los puntos vitales del enemigo, con un 100% de probabilidad de aturdir y disminuir la Velocidad por 2 turnos.",
+                "soulburn_effect": "Ignora Resistencia a Efectos."
+            }
+        }
+    },
     "Ambitious Tywin": {
         "_name": "Tywin Ambicioso",
         "skills": {
@@ -1113,6 +1131,60 @@
             "S3": {
                 "name": "Artes de Espada Ilimitadas",
                 "description": "Ataca al enemigo con una espada, disipando todas las mejoras antes de disminuir la Defensa y la Velocidad por 2 turnos. Aumenta la Eficacia de este ataque en un 50% y el daño causado aumenta proporcionalmente a la Vida máxima del lanzador."
+            }
+        }
+    },
+    "Bunny Girl Great Detective Moro": {
+        "_name": "Bunny Girl Great Detective Moro",
+        "skills": {
+            "S1": {
+                "name": "Registro Sorpresa",
+                "description": "Ataca al enemigo con un bolso, y tiene un 90% de probabilidad de otorgar sigilo al lanzador por 1 turno."
+            },
+            "S2": {
+                "name": "Jugada de la Gran Detective",
+                "description": "Analiza al enemigo, otorga a todos los aliados la mejora Plan Secreto según la clase del objetivo e inmunidad por 2 turnos, y luego aumenta su Presteza en un 25%.",
+                "soulburn_effect": "Otorga la mejora Plan Secreto (Superior)."
+            },
+            "S3": {
+                "name": "¡Atrapado!",
+                "description": "Ataca al enemigo con movimientos ágiles, disipa todas las mejoras e inflige restricción, atadura y silencio por 2 turnos. Aumenta la Presteza del lanzador en un 50%."
+            }
+        }
+    },
+    "Bunny Girl Mafia Yufine": {
+        "_name": "Bunny Girl Mafia Yufine",
+        "skills": {
+            "S1": {
+                "name": "Iniciación",
+                "description": "Ataca al enemigo disparando un arma sin parar. El daño causado aumenta proporcionalmente a la Vida máxima del lanzador. Penetra la Defensa del objetivo y no puede provocar un golpe crítico ni un golpe pesado. Al usarla en el turno del lanzador, si tiene determinación, activa Ajuste de Cuentas como ataque extra.\nAjuste de Cuentas: Saca un arma oculta y ataca a todos los enemigos. El daño causado aumenta proporcionalmente a la Vida máxima del lanzador. Penetra la Defensa del objetivo y no puede provocar un golpe crítico ni un golpe pesado.",
+                "soulburn_effect": "Otorga un ataque extra con la misma habilidad."
+            },
+            "S2": {
+                "name": "Carisma",
+                "description": "Al inicio de la primera batalla, gana 60 de Espíritu de Lucha. Cuando un aliado es atacado, si el daño previsto equivale al 20% o más de su Vida máxima, consume 10 de Espíritu de Lucha y otorga un 50% de reducción de daño. Cuando muere un aliado, otorga determinación al lanzador y aumenta su Presteza en un 50%."
+            },
+            "S3": {
+                "name": "Dividendo Especial",
+                "description": "Disipa dos desventajas de un aliado y del lanzador, y otorga aumento de Ataque y de Defensa por 2 turnos. Aumenta la Presteza del aliado en un 50%."
+            }
+        }
+    },
+    "Bunny Girl Maid Cecilia": {
+        "_name": "Bunny Girl Maid Cecilia",
+        "skills": {
+            "S1": {
+                "name": "Condena",
+                "description": "Ataca al enemigo con un cuchillo enorme y recupera la Vida de todos los aliados proporcionalmente a la Vida máxima del lanzador. En el turno del lanzador, gana 20 de Espíritu de Lucha.",
+                "soulburn_effect": "Activa Deber de Doncella en lugar de Condena.\nDeber de Doncella: Disipa una desventaja de todos los aliados y recupera Vida proporcionalmente a la Vida máxima del lanzador. Con 50 o más de Espíritu de Lucha, la Quema de Alma no consume Alma."
+            },
+            "S2": {
+                "name": "Paciencia Silenciosa",
+                "description": "Cuando disminuye la Vida de un aliado, gana Espíritu de Lucha proporcionalmente a la cantidad perdida. Al final del turno de cualquiera, con 50 o más de Espíritu de Lucha, aumenta la Presteza del lanzador en un 50%, y con el Espíritu de Lucha lleno, disipa todas las desventajas del lanzador y reinicia el enfriamiento de sus habilidades."
+            },
+            "S3": {
+                "name": "Festín Final",
+                "description": "Ataca a todos los enemigos, disipa dos mejoras y luego disminuye la Presteza entre un 20% y un 40%. Consume todo el Espíritu de Lucha. Aumenta la Presteza del lanzador en un 50%. Acierte o no el ataque, inflige daño adicional proporcional a la Vida máxima del lanzador, que aumenta según el Espíritu de Lucha consumido."
             }
         }
     },
@@ -3147,6 +3219,24 @@
             "S3": {
                 "name": "Plegaria de Réquiem",
                 "description": "Disipa dos desventajas de todos los aliados ofreciendo una plegaria para desterrar el mal, y otorga ignorar compartir daño por 3 turnos e inmunidad por 2 turnos antes de aumentar la Presteza en un 20%."
+            }
+        }
+    },
+    "Jack-O": {
+        "_name": "Jack-O",
+        "skills": {
+            "S1": {
+                "name": "Lanzamiento de Sirviente",
+                "description": "Ataca al enemigo con un sirviente, con un 40% de probabilidad de aturdir por 1 turno. Tras atacar en el turno del lanzador, si el objetivo tiene una desventaja, activa Ataque de Polvo como ataque extra.\nAtaque de Polvo: Ataca al enemigo lanzándolo por los aires y otorga sigilo al lanzador por 1 turno.",
+                "soulburn_effect": "Aumenta la probabilidad del efecto al 100%."
+            },
+            "S2": {
+                "name": "Truco o Trato",
+                "description": "Al inicio de la batalla, otorga Cadena de Quirón al aliado de la fila trasera por 2 turnos. Después de que un aliado ataque, si el objetivo tiene una desventaja, aumenta la Presteza del lanzador en un 30%. Este efecto se activa después de todos los efectos del atacante y solo puede activarse una vez cada 3 turnos."
+            },
+            "S3": {
+                "name": "Elyson Driver Eterno",
+                "description": "Aumenta el Ataque del lanzador por 2 turnos y luego ataca al enemigo tragándoselo con una calabaza de Halloween. Al derrotar al enemigo, aumenta la Presteza de todos los aliados en un 20% y otorga un turno extra al lanzador. Penetra la Defensa del objetivo en un 50%. Si el objetivo tiene una desventaja, el daño causado aumenta."
             }
         }
     },
@@ -6907,6 +6997,78 @@
                 "name": "Inclínate ante Mí",
                 "description": "Ataca al enemigo, disipando dos mejoras antes de infligir silencio por 1 turno y disminuir su Presteza en un 40%. Otorga deificación al lanzador por 3 turnos. Penetra la Defensa del objetivo en un 100% y no puede activar golpe crítico. Si el objetivo es un Héroe, el daño causado aumenta proporcionalmente a la Vida actual del objetivo.",
                 "soulburn_effect": "Ignora Resistencia a Efectos."
+            }
+        }
+    },
+    "ae-GISELLE": {
+        "_name": "ae-GISELLE",
+        "skills": {
+            "S1": {
+                "name": "Luz Creciente",
+                "description": "Ataca al enemigo y aumenta en un 15% la Presteza del aliado con el Ataque más alto, excepto el lanzador. El daño causado aumenta proporcionalmente a la proporción de Vida actual del objetivo.",
+                "soulburn_effect": "Aumenta el daño causado."
+            },
+            "S2": {
+                "name": "Sabiduría Lingüística",
+                "description": "Amplifica en un 50% el efecto de los aumentos de Presteza que recibe el lanzador. Al inicio del turno, tiene un 100% de probabilidad de disipar una desventaja."
+            },
+            "S3": {
+                "name": "Marco de Luz",
+                "description": "Ataca al enemigo con luz y luego aumenta el Ataque del lanzador y del aliado con el Ataque más alto, excepto el lanzador, por 2 turnos. Si el enemigo no es un monstruo de élite o jefe, ignora los efectos de reparto de daño. Al derrotar al enemigo, otorga un turno extra al lanzador."
+            }
+        }
+    },
+    "ae-KARINA": {
+        "_name": "ae-KARINA",
+        "skills": {
+            "S1": {
+                "name": "¡Al Descubierto!",
+                "description": "Ataca al enemigo a puñetazos, con un 75% de probabilidad de disminuir la Defensa por 1 turno. El daño causado aumenta proporcionalmente a la Defensa del lanzador.",
+                "soulburn_effect": "Aumenta la probabilidad del efecto al 100% y disminuye la Defensa del objetivo por 2 turnos."
+            },
+            "S2": {
+                "name": "Puño Cohete",
+                "description": "Cuando la Vida de un aliado, excepto el lanzador, queda en un 50% o menos tras ser atacado, aumenta la Presteza del lanzador en un 50% y activa ¡Déjamelo a Mí!. Solo puede activarse una vez cada 3 turnos.\n¡Déjamelo a Mí!: Aumenta la Defensa del lanzador por 2 turnos y otorga una barrera a todos los aliados por 2 turnos. La resistencia de la barrera aumenta proporcionalmente a la Defensa del lanzador."
+            },
+            "S3": {
+                "name": "¡Te Mandaré a Volar!",
+                "description": "Ataca al enemigo estampándolo con el puño, disminuye la Defensa por 2 turnos y luego aumenta la Velocidad del lanzador por 2 turnos. Si el ataque acierta, inflige a todos los enemigos daño adicional proporcional a la Defensa del lanzador. El daño causado aumenta proporcionalmente a la Defensa del lanzador."
+            }
+        }
+    },
+    "ae-NINGNING": {
+        "_name": "ae-NINGNING",
+        "skills": {
+            "S1": {
+                "name": "SSAMBEAR",
+                "description": "Ataca al enemigo con SSAMBEAR, con un 40% de probabilidad de aturdir por 1 turno. Tras atacar, si el objetivo está aturdido, aumenta la Presteza del lanzador en un 20%.",
+                "soulburn_effect": "Aumenta la probabilidad del efecto al 100%."
+            },
+            "S2": {
+                "name": "Efecto Mariposa",
+                "description": "Ataca al enemigo y disminuye su Presteza en un 30%. Aumenta el Ataque del aliado con el Ataque más alto, excepto el lanzador, por 2 turnos y aumenta su Presteza en un 30%."
+            },
+            "S3": {
+                "name": "Hackeo del Sistema",
+                "description": "Hackea a todos los enemigos, inflige inversión de barrera y disipa dos mejoras, y luego aumenta la Presteza del lanzador en un 50%. Si el objetivo tiene una barrera, se duplica el aumento de Presteza."
+            }
+        }
+    },
+    "ae-WINTER": {
+        "_name": "ae-WINTER",
+        "skills": {
+            "S1": {
+                "name": "Corte Veloz",
+                "description": "Ataca al enemigo con una espada y tiene un 40% de probabilidad de aturdir por 1 turno.",
+                "soulburn_effect": "Aumenta la probabilidad del efecto al 100%."
+            },
+            "S2": {
+                "name": "Next Level",
+                "description": "Al inicio de la batalla y al final del turno, otorga sigilo por 1 turno. Después de que un enemigo use una habilidad que no es de ataque, disipa todas las desventajas del lanzador y activa Subida de Nivel. La disipación de desventajas y Subida de Nivel solo pueden activarse una vez cada 2 turnos.\nSubida de Nivel: Otorga inmunidad al lanzador por 2 turnos y reinicia por completo el enfriamiento de Black Out."
+            },
+            "S3": {
+                "name": "Black Out",
+                "description": "Ataca al enemigo con varias armas, lo aturde por 2 turnos y aumenta la Presteza del lanzador en un 50%. Un golpe crítico inflige 5,000 de daño fijo adicional. El daño fijo aumenta en 5,000 cada vez que se usa esta habilidad, acumulable hasta 3 veces."
             }
         }
     }

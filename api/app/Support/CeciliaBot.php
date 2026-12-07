@@ -61,7 +61,8 @@ class CeciliaBot
         $missing = false;
 
         $text = preg_replace_callback('/\{\{variable\}\}/', function () use (&$index, &$missing, $values, $pick) {
-            $levels = $values[$index++] ?? null;
+            // CeciliaBot has gaps (null) in some level lists
+            $levels = array_filter($values[$index++] ?? [], 'is_numeric');
             if (!$levels) {
                 $missing = true;
                 return '';
