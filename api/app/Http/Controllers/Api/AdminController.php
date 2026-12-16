@@ -260,6 +260,7 @@ class AdminController extends Controller
         // Unknown element: skip the hero instead of saving it as "fire"
         $element = self::ELEMENT_MAP[strtolower((string) ($data['attribute'] ?? $data['element'] ?? ''))] ?? null;
         if ($element === null) {
+            \Illuminate\Support\Facades\Log::warning("Admin sync skipped hero {$code}: unknown element", ['element' => $data['attribute'] ?? $data['element'] ?? null]);
             return 'skipped';
         }
 
