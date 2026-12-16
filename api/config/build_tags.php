@@ -248,6 +248,7 @@ return [
         'weak_to_anti_cr_push',
         'weak_to_block',
         'weak_to_execution',
+        'weak_to_penetration',
         'weak_to_anti_penetration',
         'easily_countered',
         'niche_pick',
