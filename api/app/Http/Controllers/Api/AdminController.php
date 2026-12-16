@@ -10,6 +10,7 @@ use App\Models\Artifact;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Http;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Str;
 
@@ -366,8 +367,12 @@ class AdminController extends Controller
             return 'skipped';
         }
 
-        $artifactClass = strtolower($data['role'] ?? $data['class'] ?? 'warrior');
-        $artifactClass = self::CLASS_MAP[$artifactClass] ?? 'warrior';
+        try {
+            $artifactClass = Artifact::classFromRole($data['role'] ?? $data['class'] ?? '');
+        } catch (\InvalidArgumentException $e) {
+            Log::warning("Admin sync skipped artifact {$code}: {$e->getMessage()}");
+            return 'skipped';
+        }
 
         $artifactData = [
             'code' => $code,

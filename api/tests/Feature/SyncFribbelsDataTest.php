@@ -122,6 +122,40 @@ class SyncFribbelsDataTest extends TestCase
         $this->assertSame('Reliquia de prueba', $artifact->name_es);
     }
 
+    public function test_generic_artifacts_are_universal_not_warrior(): void
+    {
+        // Existing record wrongly saved as warrior by the old sync
+        Artifact::create([
+            'code' => 'a9002', 'name' => 'Old Generic', 'slug' => 'old-generic', 'class' => 'warrior', 'rarity' => 5,
+        ]);
+        $this->fakeFribbels([], [
+            'Old Generic' => ['code' => 'efz98', 'name' => 'Old Generic', 'rarity' => 5, 'role' => '', 'stats' => []],
+            'New Generic' => ['code' => 'efz97', 'name' => 'New Generic', 'rarity' => 4, 'role' => '', 'stats' => []],
+        ]);
+
+        $this->artisan('data:sync', ['--artifacts-only' => true, '--force' => true])->assertSuccessful();
+
+        $this->assertNull(Artifact::where('slug', 'old-generic')->value('class'));
+        $this->assertNull(Artifact::where('slug', 'new-generic')->value('class'));
+        $this->assertSame(4, Artifact::where('slug', 'new-generic')->value('rarity'));
+    }
+
+    public function test_unknown_artifact_role_is_not_saved_as_warrior(): void
+    {
+        Artifact::create([
+            'code' => 'a9003', 'name' => 'Knight Relic', 'slug' => 'knight-relic', 'class' => 'knight', 'rarity' => 5,
+        ]);
+        $this->fakeFribbels([], [
+            'Knight Relic' => ['code' => 'efz96', 'name' => 'Knight Relic', 'rarity' => 5, 'role' => 'pilot', 'stats' => []],
+            'Odd Relic' => ['code' => 'efz95', 'name' => 'Odd Relic', 'rarity' => 5, 'role' => 'pilot', 'stats' => []],
+        ]);
+
+        $this->artisan('data:sync', ['--artifacts-only' => true, '--force' => true])->assertSuccessful();
+
+        $this->assertSame('knight', Artifact::where('slug', 'knight-relic')->value('class'));
+        $this->assertFalse(Artifact::where('slug', 'odd-relic')->exists());
+    }
+
     public function test_custom_artifacts_keep_their_curated_text(): void
     {
         $this->fakeFribbels([], ["Flame Dragon's Jewel" => [
@@ -163,7 +197,8 @@ class SyncFribbelsDataTest extends TestCase
         $this->artisan('data:sync', ['--artifacts-only' => true])->assertSuccessful();
 
         $this->assertDatabaseMissing('artifacts', ['slug' => 'new-name']);
-        $this->assertSame('mage', Artifact::where('slug', 'old-name')->firstOrFail()->class);
+        // Empty role in Fribbels = universal artifact
+        $this->assertNull(Artifact::where('slug', 'old-name')->firstOrFail()->class);
     }
 
     public function test_known_duplicate_spelling_is_ignored(): void

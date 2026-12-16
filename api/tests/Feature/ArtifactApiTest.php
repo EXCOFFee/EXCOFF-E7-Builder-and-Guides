@@ -121,4 +121,15 @@ class ArtifactApiTest extends TestCase
             Artifact::where('slug', 'ritual-of-sealing-flames')->value('name_es')
         );
     }
+
+    public function test_artifacts_can_be_filtered_by_universal_class(): void
+    {
+        Artifact::factory()->create(['class' => null, 'slug' => 'generic-one']);
+        Artifact::factory()->create(['class' => 'mage', 'slug' => 'mage-one']);
+
+        $this->getJson('/api/artifacts?class=universal')
+            ->assertOk()
+            ->assertJsonCount(1, 'data')
+            ->assertJsonPath('data.0.slug', 'generic-one');
+    }
 }

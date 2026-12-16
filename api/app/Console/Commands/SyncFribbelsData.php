@@ -500,9 +500,8 @@ class SyncFribbelsData extends Command
             return 'skipped';
         }
 
-        // Empty role = generic artifact; unknown for an existing record
-        $role = strtolower($data['role'] ?? $data['class'] ?? '');
-        $artifactClass = self::CLASS_MAP[$role] ?? null;
+        // Empty role = universal artifact (null class); an unknown role throws and counts as failed
+        $artifactClass = Artifact::classFromRole($data['role'] ?? $data['class'] ?? '');
         $rarity = (int) ($data['rarity'] ?? 5);
 
         // By slug first. Fribbels reuses codes across different artifacts, so the code only
@@ -515,7 +514,7 @@ class SyncFribbelsData extends Command
         if ($existing) {
             // Fribbels has no artifact skill text and its image guess may not exist yet:
             // only refresh class and rarity, keep code/name/slug/description/image of the record
-            $existing->update(array_filter(['class' => $artifactClass, 'rarity' => $rarity]));
+            $existing->update(['class' => $artifactClass, 'rarity' => $rarity]);
             return 'updated';
         }
 
@@ -523,7 +522,7 @@ class SyncFribbelsData extends Command
             'code' => Artifact::where('code', $fribbelsCode)->exists() ? "{$fribbelsCode}-{$slug}" : $fribbelsCode,
             'name' => $name,
             'slug' => $slug,
-            'class' => $artifactClass ?? 'warrior',
+            'class' => $artifactClass,
             'rarity' => $rarity,
             'image_url' => $this->getArtifactImageUrl($slug),
         ]);
@@ -662,8 +661,13 @@ class SyncFribbelsData extends Command
                 $code = $artifactData['code'] ?? $artifactData['_id'] ?? null;
                 if (!$code) continue;
 
-                $artifactClass = strtolower($artifactData['role'] ?? 'warrior');
-                $artifactClass = self::CLASS_MAP[$artifactClass] ?? 'warrior';
+                try {
+                    $artifactClass = Artifact::classFromRole($artifactData['role'] ?? '');
+                } catch (\InvalidArgumentException $e) {
+                    report($e);
+                    $this->warn("Skipping custom artifact {$code}: {$e->getMessage()}");
+                    continue;
+                }
 
                 $data = [
                     'code' => $code,
