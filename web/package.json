@@ -52,7 +52,9 @@
     "overrides": {
       "browserslist": "^4.28.7",
       "source-map-js": "^1.2.2",
-      "@babel/core": "^7.29.6"
+      "@babel/core": "^7.29.6",
+      "semver@>=6.0.0 <6.3.2": "^6.3.2",
+      "semver@>=7.0.0 <7.8.6": "^7.8.6"
     }
   }
 }
