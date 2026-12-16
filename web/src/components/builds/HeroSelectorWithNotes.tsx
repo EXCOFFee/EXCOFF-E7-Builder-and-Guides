@@ -4,6 +4,7 @@ import { useState, useRef, useEffect } from 'react';
 import Image from 'next/image';
 import { useTranslations } from '@/hooks/useTranslations';
 import { Input } from '@/components/ui/input';
+import { ELEMENT_IMAGES } from '@/lib/heroAssets';
 
 /**
  * Hero with optional note
@@ -30,14 +31,6 @@ interface HeroSelectorWithNotesProps {
     type: 'synergy' | 'counter';
     disabled?: boolean;
 }
-
-const ELEMENT_IMAGES: Record<string, string> = {
-    fire: '/images/elements/ElementFire.png',
-    ice: '/images/elements/ElementWater.png',
-    earth: '/images/elements/ElementEarth.png',
-    light: '/images/elements/ElementLight.png',
-    dark: '/images/elements/ElementDark.png',
-};
 
 /**
  * HeroSelectorWithNotes - Component for selecting synergy/counter heroes with optional notes

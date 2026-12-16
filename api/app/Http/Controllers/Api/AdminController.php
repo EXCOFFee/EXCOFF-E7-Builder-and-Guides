@@ -28,6 +28,7 @@ class AdminController extends Controller
         'earth' => 'earth',
         'light' => 'light',
         'dark' => 'dark',
+        'aether' => 'aether',
     ];
 
     private const CLASS_MAP = [
@@ -256,8 +257,12 @@ class AdminController extends Controller
             return 'skipped';
         }
 
-        $element = strtolower($data['attribute'] ?? $data['element'] ?? 'fire');
-        $element = self::ELEMENT_MAP[$element] ?? 'fire';
+        // Unknown element: skip the hero instead of saving it as "fire"
+        $element = self::ELEMENT_MAP[strtolower((string) ($data['attribute'] ?? $data['element'] ?? ''))] ?? null;
+        if ($element === null) {
+            \Illuminate\Support\Facades\Log::warning("Admin sync skipped hero {$code}: unknown element", ['element' => $data['attribute'] ?? $data['element'] ?? null]);
+            return 'skipped';
+        }
 
         $heroClass = strtolower($data['role'] ?? $data['class'] ?? 'warrior');
         $heroClass = self::CLASS_MAP[$heroClass] ?? 'warrior';

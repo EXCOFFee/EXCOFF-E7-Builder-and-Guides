@@ -22,14 +22,6 @@ function parseTagList(value: string | null): string[] {
 
 const API_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8000/api';
 
-const ELEMENT_NAMES: Record<string, string> = {
-    fire: 'Fire',
-    ice: 'Ice',
-    earth: 'Earth',
-    light: 'Light',
-    dark: 'Dark',
-};
-
 import { SET_IMAGES, formatSetName } from '@/lib/sets';
 import { formatNumber } from '@/lib/utils';
 import { ELEMENT_IMAGES, CLASS_IMAGES } from '@/lib/heroAssets';
@@ -223,11 +215,11 @@ export default function BuildsPage() {
                                     ? 'ring-2 ring-e7-gold bg-e7-gold/20 scale-110'
                                     : 'hover:bg-e7-panel/50 hover:scale-105 opacity-70 hover:opacity-100'
                                     }`}
-                                title={ELEMENT_NAMES[el]}
+                                title={t(`elements.${el}`, el)}
                             >
                                 <Image
                                     src={img}
-                                    alt={ELEMENT_NAMES[el]}
+                                    alt={t(`elements.${el}`, el)}
                                     width={40}
                                     height={40}
                                     className="w-full h-full object-contain"

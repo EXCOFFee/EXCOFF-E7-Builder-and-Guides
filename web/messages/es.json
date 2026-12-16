@@ -173,7 +173,8 @@
         "ice": "Hielo",
         "earth": "Tierra",
         "light": "Luz",
-        "dark": "Oscuridad"
+        "dark": "Oscuridad",
+        "aether": "Éter"
     },
     "classes": {
         "knight": "Caballero",

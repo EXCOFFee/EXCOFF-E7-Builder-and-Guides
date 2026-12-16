@@ -244,4 +244,28 @@ class SyncFribbelsDataTest extends TestCase
     {
         $this->assertNull(\App\Support\CeciliaBot::text('Deals {{variable}}.', [], fn (array $l) => end($l)));
     }
+
+    public function test_aether_element_is_saved_and_filterable(): void
+    {
+        $this->fakeFribbels(['Psyche' => $this->fribbelsHero('psyche', 'Psyche', ['attribute' => 'aether', 'role' => 'knight'])]);
+
+        $this->artisan('data:sync', ['--heroes-only' => true])->assertSuccessful();
+
+        $this->assertSame('aether', Hero::where('code', 'psyche')->firstOrFail()->element);
+        $this->getJson('/api/heroes?element=aether')->assertOk()->assertJsonPath('data.0.element', 'aether');
+    }
+
+    public function test_unknown_element_is_not_saved_as_fire(): void
+    {
+        $existing = $this->existingHero('known-hero', 'Known Hero', ['element' => 'ice']);
+        $this->fakeFribbels([
+            'Known Hero' => $this->fribbelsHero('known-hero', 'Known Hero', ['attribute' => 'void']),
+            'New One' => $this->fribbelsHero('new-one', 'New One', ['attribute' => 'void']),
+        ]);
+
+        $this->artisan('data:sync', ['--heroes-only' => true])->expectsOutputToContain('2 failed')->assertSuccessful();
+
+        $this->assertSame('ice', $existing->refresh()->element);
+        $this->assertDatabaseMissing('heroes', ['code' => 'new-one']);
+    }
 }

@@ -6,6 +6,7 @@ export const ELEMENT_IMAGES: Record<string, string> = {
     earth: '/images/elements/ElementEarth.png',
     light: '/images/elements/ElementLight.png',
     dark: '/images/elements/ElementDark.png',
+    aether: '/images/elements/ElementAether.png',
 };
 
 export const CLASS_IMAGES: Record<string, string> = {
