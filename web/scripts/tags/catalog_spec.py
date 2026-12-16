@@ -357,6 +357,7 @@ CONS = [
     ('weak_to_anti_cr_push', 'weak_mechanics', R, []),
     ('weak_to_block', 'weak_mechanics', R, []),
     ('weak_to_execution', 'weak_mechanics', R, []),
+    ('weak_to_penetration', 'weak_mechanics', t('Weak vs Penetration', 'Débil vs Penetración', '貫通に弱い', '관통에 취약', 'Fraco contra Penetração', '怕穿透'), ['pen', 'penetration', 'penetración', 'ignore defense', 'ignora defensa']),
     ('weak_to_anti_penetration', 'weak_mechanics', t('Weak to Penetration Resistance', 'Débil vs anti-penetración', '貫通抵抗に弱い', '관통 저항에 취약', 'Fraco contra anti-penetração', '怕穿透抵抗'), ['pen', 'penetration', 'penetración']),
     # Competitivo
     ('easily_countered', 'competitive_main', R, []),

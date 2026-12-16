@@ -14,6 +14,7 @@ import { TierRatingSelector } from '@/components/ui/tier-rating-selector';
 import { ProConsSelector } from '@/components/ui/pro-cons-selector';
 import { HeroSelectorWithNotes } from '@/components/builds/HeroSelectorWithNotes';
 import { useTranslations } from '@/hooks/useTranslations';
+import { useFileDrop } from '@/hooks/useFileDrop';
 import { heroApi } from '@/lib/api';
 import { previewUrl } from '@/lib/objectUrl';
 import { SETS, SET_IMAGES, SET_NAMES } from '@/lib/sets';
@@ -130,6 +131,7 @@ export function BuildForm({ mode, initialValues, lockedHero, cancelHref, onSubmi
         setError(null);
         update('newImages', [...values.newImages, ...files]);
     };
+    const imagesDrop = useFileDrop({ onFiles: addImages, disabled: imageCount >= MAX_BUILD_IMAGES });
 
     // La captura de prueba se lee apenas se elige (mientras se completa el resto): lo leído viaja
     // con la build para compararlo con sus stats en la cola de verificación
@@ -335,12 +337,17 @@ export function BuildForm({ mode, initialValues, lockedHero, cancelHref, onSubmi
                         </span>
                         <label
                             htmlFor="build-images"
-                            className={`flex flex-col items-center border-2 border-dashed border-e7-gold/30 rounded-lg p-4 transition-colors ${
-                                imageCount >= MAX_BUILD_IMAGES ? 'opacity-50 cursor-not-allowed' : 'cursor-pointer hover:border-e7-gold/50'
+                            {...imagesDrop.dropProps}
+                            className={`flex flex-col items-center border-2 border-dashed rounded-lg p-4 transition-colors ${
+                                imageCount >= MAX_BUILD_IMAGES
+                                    ? 'border-e7-gold/30 opacity-50 cursor-not-allowed'
+                                    : imagesDrop.isDragging
+                                        ? 'border-e7-gold bg-e7-gold/10 cursor-copy'
+                                        : 'border-e7-gold/30 cursor-pointer hover:border-e7-gold/50'
                             }`}
                         >
                             <span className="text-3xl mb-2" aria-hidden="true">📷</span>
-                            <span className="text-gray-400 text-sm">{t('builds.clickToUpload', 'Click to upload images')}</span>
+                            <span className="text-gray-400 text-sm">{t('builds.clickToUpload', 'Click or drag images here')}</span>
                             <span className="text-gray-400 text-xs mt-1">
                                 {t('builds.maxImages', 'Maximum 5 images')} · {imageCount}/{MAX_BUILD_IMAGES}
                             </span>
@@ -675,6 +682,7 @@ function ProofImageField({ existing, file, onChange, onRemove }: {
 }) {
     const { t } = useTranslations();
     const src = file ? previewUrl(file) : existing;
+    const { isDragging, dropProps } = useFileDrop({ onFiles: (files) => onChange(files[0]) });
 
     return (
         <div>
@@ -691,7 +699,12 @@ function ProofImageField({ existing, file, onChange, onRemove }: {
                     </button>
                 </div>
             ) : (
-                <label className="inline-flex cursor-pointer items-center gap-2 rounded-lg border border-dashed border-e7-gold/30 px-4 py-2 text-sm text-gray-300 hover:border-e7-gold/50">
+                <label
+                    {...dropProps}
+                    className={`inline-flex cursor-pointer items-center gap-2 rounded-lg border border-dashed px-4 py-2 text-sm text-gray-300 ${
+                        isDragging ? 'border-e7-gold bg-e7-gold/10' : 'border-e7-gold/30 hover:border-e7-gold/50'
+                    }`}
+                >
                     📷 {t('builds.addProof', 'Add screenshot')}
                     <input
                         type="file"

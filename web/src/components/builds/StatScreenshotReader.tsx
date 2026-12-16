@@ -3,6 +3,7 @@
 import { useEffect, useId, useRef, useState } from 'react';
 import type { Worker } from 'tesseract.js';
 import { useTranslations } from '@/hooks/useTranslations';
+import { useFileDrop } from '@/hooks/useFileDrop';
 import { STAT_FIELDS, type StatKey } from './buildFormModel';
 
 /**
@@ -328,6 +329,12 @@ export function StatScreenshotReader({ onApply }: StatScreenshotReaderProps) {
         workerRef.current = null;
     }, []);
 
+    const { isDragging, dropProps } = useFileDrop({
+        onFiles: (files) => readFile(files[0]),
+        accept: ['image/png', 'image/jpeg', 'image/webp'],
+        disabled: status === 'reading',
+    });
+
     const readFile = async (file: File) => {
         setStatus('reading');
         setProgress(0);
@@ -363,7 +370,10 @@ export function StatScreenshotReader({ onApply }: StatScreenshotReaderProps) {
     return (
         <div className="mb-4 rounded-lg border border-dashed border-e7-gold/30 p-3">
             {status !== 'review' && (
-                <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+                <div
+                    {...dropProps}
+                    className={`flex flex-col gap-2 rounded-lg sm:flex-row sm:items-center sm:justify-between ${isDragging ? 'outline-2 outline-dashed outline-offset-4 outline-e7-gold bg-e7-gold/10' : ''}`}
+                >
                     <p className="text-xs text-gray-400">
                         {t('builds.ocrHint', 'Upload a screenshot of the hero’s stat screen and we’ll fill the numbers in. It’s read in your browser; the image isn’t uploaded.')}
                     </p>

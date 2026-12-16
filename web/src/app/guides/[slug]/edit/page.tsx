@@ -9,6 +9,7 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { useQuery } from '@tanstack/react-query';
 import { heroApi, guideApi } from '@/lib/api';
 import { useTranslations } from '@/hooks/useTranslations';
+import { useFileDrop } from '@/hooks/useFileDrop';
 import { TeamCompositionSelector, Team } from '@/components/guides/TeamCompositionSelector';
 import { teamsProblem } from '@/components/guides/teamTypes';
 import { useRequireAuth } from '@/hooks/useAuth';
@@ -70,6 +71,10 @@ export default function EditGuidePage() {
     const [videoUrl, setVideoUrl] = useState('');
     const [images, setImages] = useState<string[]>([]);
     const [imageFiles, setImageFiles] = useState<File[]>([]);
+    const imageDrop = useFileDrop({
+        onFiles: (files) => setImageFiles((prev) => [...prev, ...files].slice(0, 5 - images.length)),
+        disabled: images.length + imageFiles.length >= 5,
+    });
     const [imageUrl, setImageUrl] = useState('');
 
     // Team compositions state
@@ -344,7 +349,10 @@ export default function EditGuidePage() {
                                 )}
 
                                 {/* File Upload */}
-                                <div className="mb-3">
+                                <div
+                                    {...imageDrop.dropProps}
+                                    className={`mb-3 rounded-lg ${imageDrop.isDragging ? 'outline-2 outline-dashed outline-offset-2 outline-e7-gold bg-e7-gold/10' : ''}`}
+                                >
                                     <input
                                         ref={fileInputRef}
                                         type="file"
