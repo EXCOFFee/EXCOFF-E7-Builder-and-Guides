@@ -38,7 +38,9 @@ class ArtifactController extends Controller
 
             // Filter by class
             if ($request->has('class')) {
-                $query->where('class', $request->class);
+                $request->class === 'universal'
+                    ? $query->whereNull('class')
+                    : $query->where('class', $request->class);
             }
 
             // Search by name (supports multiple languages)

@@ -33,6 +33,34 @@ class Artifact extends Model
         'rarity' => 'integer',
     ];
 
+    /** Game role (Fribbels / CeciliaBot) => class column. */
+    private const ROLE_TO_CLASS = [
+        'knight' => 'knight',
+        'warrior' => 'warrior',
+        'assassin' => 'thief',
+        'thief' => 'thief',
+        'ranger' => 'ranger',
+        'mage' => 'mage',
+        'manauser' => 'soul_weaver',
+        'soul-weaver' => 'soul_weaver',
+        'soul_weaver' => 'soul_weaver',
+    ];
+
+    /**
+     * Class for a game role. An empty role (Fribbels) or "common" (CeciliaBot) is a
+     * universal artifact: null. An unknown role throws instead of guessing a class.
+     */
+    public static function classFromRole(?string $role): ?string
+    {
+        $role = strtolower(trim((string) $role));
+        if ($role === '' || $role === 'common' || $role === 'universal') {
+            return null;
+        }
+
+        return self::ROLE_TO_CLASS[$role]
+            ?? throw new \InvalidArgumentException("Unknown artifact role '{$role}'");
+    }
+
     protected $appends = ['icon'];
 
     /**
