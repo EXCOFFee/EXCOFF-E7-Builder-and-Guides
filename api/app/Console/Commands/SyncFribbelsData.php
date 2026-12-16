@@ -45,6 +45,7 @@ class SyncFribbelsData extends Command
         'earth' => 'earth',
         'light' => 'light',
         'dark' => 'dark',
+        'aether' => 'aether',
     ];
 
     /**
@@ -200,9 +201,11 @@ class SyncFribbelsData extends Command
             return 'skipped';
         }
 
-        // Map element
-        $element = strtolower($data['attribute'] ?? $data['element'] ?? 'fire');
-        $element = self::ELEMENT_MAP[$element] ?? 'fire';
+        // Map element. An unknown one is an error, never a silent "fire": it means a new
+        // element was released and needs its icon and a line in ELEMENT_MAP
+        $rawElement = strtolower((string) ($data['attribute'] ?? $data['element'] ?? ''));
+        $element = self::ELEMENT_MAP[$rawElement]
+            ?? throw new \InvalidArgumentException("Unknown element '{$rawElement}' for hero {$code}");
 
         // Map class
         $heroClass = strtolower($data['role'] ?? $data['class'] ?? 'warrior');
@@ -607,7 +610,13 @@ class SyncFribbelsData extends Command
 
             foreach ($customHeroes as $heroData) {
                 // custom_heroes.json is curated (texts + stats): it replaces the whole record
-                $result = $this->upsertHero($heroData, $force, authoritative: true);
+                try {
+                    $result = $this->upsertHero($heroData, $force, authoritative: true);
+                } catch (\Throwable $e) {
+                    report($e);
+                    $this->warn($e->getMessage());
+                    continue;
+                }
 
                 match ($result) {
                     'created' => $created++,
