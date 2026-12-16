@@ -15,6 +15,7 @@ import { ProConsSelector } from '@/components/ui/pro-cons-selector';
 import { HeroSelectorWithNotes } from '@/components/builds/HeroSelectorWithNotes';
 import { useTranslations } from '@/hooks/useTranslations';
 import { useFileDrop } from '@/hooks/useFileDrop';
+import { EMPTY_PICKER_FILTERS, PickerFilters, hasActivePickerFilters, matchesPickerFilters, type FilterableItem, type PickerFilterValues } from '@/components/ui/PickerFilters';
 import { heroApi } from '@/lib/api';
 import { previewUrl } from '@/lib/objectUrl';
 import { SETS, SET_IMAGES, SET_NAMES } from '@/lib/sets';
@@ -46,6 +47,9 @@ export interface BuildFormHero {
     slug: string;
     image_url?: string;
     hero_code?: string | null;
+    element?: string;
+    class?: string;
+    rarity?: number;
     base_stats?: Partial<Record<StatKey, number | null>> | null;
     skills?: HeroSkills;
 }
@@ -54,6 +58,9 @@ interface BuildFormArtifact {
     id: number;
     name: string;
     icon: string;
+    /** null = universal (any class) */
+    class?: string | null;
+    rarity?: number;
 }
 
 interface BuildFormProps {
@@ -180,6 +187,7 @@ export function BuildForm({ mode, initialValues, lockedHero, cancelHref, onSubmi
                             selected={selectedHero}
                             onSelect={(hero) => update('heroId', hero.id)}
                             limit={20}
+                            filters={{ showElement: true }}
                             // Íconos chicos y cientos por lista: directo del origen (por el optimizador de
                             // Vercel cada uno gastaba cuota, y sin cuota no se ven)
                             renderItem={(hero, size) =>
@@ -206,6 +214,7 @@ export function BuildForm({ mode, initialValues, lockedHero, cancelHref, onSubmi
                         selected={selectedArtifact}
                         onSelect={(artifact) => update('artifactId', artifact.id)}
                         onClear={() => update('artifactId', null)}
+                        filters={{ showUniversal: true, rarities: [5, 4, 3] }}
                         renderItem={(artifact, size) => (
                             <Image src={artifact.icon} alt="" width={size} height={size} className="rounded-lg" unoptimized />
                         )}
@@ -534,7 +543,7 @@ function ImageThumb({ src, removeLabel, onRemove }: { src: string; removeLabel: 
     );
 }
 
-interface PickerItem {
+interface PickerItem extends FilterableItem {
     id: number;
     name: string;
 }
@@ -550,6 +559,7 @@ function SearchPicker<T extends PickerItem>({
     onClear,
     renderItem,
     limit,
+    filters,
 }: {
     label: string;
     placeholder: string;
@@ -560,9 +570,12 @@ function SearchPicker<T extends PickerItem>({
     onClear?: () => void;
     renderItem: (item: T, size: number) => ReactNode;
     limit?: number;
+    /** Element / class / stars buttons above the list (same as the /heroes filters) */
+    filters?: { showElement?: boolean; showUniversal?: boolean; rarities?: number[] };
 }) {
     const [open, setOpen] = useState(false);
     const [search, setSearch] = useState('');
+    const [filterValues, setFilterValues] = useState<PickerFilterValues>(EMPTY_PICKER_FILTERS);
     const containerRef = useRef<HTMLDivElement>(null);
 
     useEffect(() => {
@@ -574,8 +587,11 @@ function SearchPicker<T extends PickerItem>({
         return () => document.removeEventListener('mousedown', handleClickOutside);
     }, [open]);
 
-    const matches = items.filter((item) => item.name.toLowerCase().includes(search.toLowerCase()));
-    const visible = limit ? matches.slice(0, limit) : matches;
+    const matches = items.filter(
+        (item) => item.name.toLowerCase().includes(search.toLowerCase()) && matchesPickerFilters(item, filterValues),
+    );
+    // The limit only trims the unfiltered list; with a filter the user sees every match
+    const visible = limit && !hasActivePickerFilters(filterValues) ? matches.slice(0, limit) : matches;
 
     const choose = (item: T) => {
         onSelect(item);
@@ -615,15 +631,27 @@ function SearchPicker<T extends PickerItem>({
                 )}
             </div>
             {open && (
-                <div className="absolute z-50 w-full mt-1 bg-e7-panel border border-e7-gold/30 rounded-lg shadow-lg max-h-96 overflow-y-auto">
-                    <Input
-                        value={search}
-                        onChange={(e) => setSearch(e.target.value)}
-                        placeholder={placeholder}
-                        aria-label={placeholder}
-                        className="m-2 w-[calc(100%-16px)] bg-e7-void border-e7-gold/30 text-white"
-                        autoFocus
-                    />
+                <div className="absolute z-50 w-full mt-1 bg-e7-panel border border-e7-gold/30 rounded-lg shadow-lg max-h-[28rem] overflow-y-auto">
+                    {/* Search and filters stay visible while the list scrolls */}
+                    <div className="sticky top-0 z-10 bg-e7-panel border-b border-e7-gold/10">
+                        <Input
+                            value={search}
+                            onChange={(e) => setSearch(e.target.value)}
+                            placeholder={placeholder}
+                            aria-label={placeholder}
+                            className="m-2 w-[calc(100%-16px)] bg-e7-void border-e7-gold/30 text-white"
+                            autoFocus
+                        />
+                        {filters && (
+                            <PickerFilters
+                                value={filterValues}
+                                onChange={setFilterValues}
+                                showElement={filters.showElement}
+                                showUniversal={filters.showUniversal}
+                                rarities={filters.rarities}
+                            />
+                        )}
+                    </div>
                     <ul>
                         {visible.map((item) => (
                             <li key={item.id}>

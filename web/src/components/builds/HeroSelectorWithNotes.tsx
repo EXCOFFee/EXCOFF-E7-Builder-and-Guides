@@ -3,6 +3,7 @@
 import { useState, useRef, useEffect } from 'react';
 import Image from 'next/image';
 import { useTranslations } from '@/hooks/useTranslations';
+import { EMPTY_PICKER_FILTERS, PickerFilters, matchesPickerFilters, type PickerFilterValues } from '@/components/ui/PickerFilters';
 import { Input } from '@/components/ui/input';
 import { ELEMENT_IMAGES } from '@/lib/heroAssets';
 
@@ -19,6 +20,8 @@ interface HeroData {
     name: string;
     slug: string;
     element?: string;
+    class?: string;
+    rarity?: number;
     image_url?: string;
 }
 
@@ -51,6 +54,7 @@ export function HeroSelectorWithNotes({
     const { t } = useTranslations();
     const [search, setSearch] = useState('');
     const [showDropdown, setShowDropdown] = useState(false);
+    const [filters, setFilters] = useState<PickerFilterValues>(EMPTY_PICKER_FILTERS);
     const dropdownRef = useRef<HTMLDivElement>(null);
 
     // Modal state
@@ -80,6 +84,7 @@ export function HeroSelectorWithNotes({
     // Filter available heroes (no limit - show all matches)
     const filteredHeroes = availableHeroes.filter(hero =>
         hero.name.toLowerCase().includes(search.toLowerCase()) &&
+        matchesPickerFilters(hero, filters) &&
         !selectedHeroes.some(sh => sh.id === hero.id)
     );
 
@@ -197,8 +202,14 @@ export function HeroSelectorWithNotes({
                     className={`bg-e7-dark/50 border ${colors.border} text-white`}
                 />
 
-                {showDropdown && filteredHeroes.length > 0 && (
+                {showDropdown && !disabled && (
                     <div className="absolute z-40 w-full mt-1 bg-e7-dark border border-e7-gold/30 rounded-lg shadow-xl max-h-96 overflow-y-auto">
+                        <div className="sticky top-0 z-10 bg-e7-dark pt-2 border-b border-e7-gold/10">
+                            <PickerFilters value={filters} onChange={setFilters} showElement />
+                        </div>
+                        {filteredHeroes.length === 0 && (
+                            <p className="px-4 py-3 text-sm text-gray-400">{t('heroes.noResults', 'No heroes found')}</p>
+                        )}
                         {filteredHeroes.map(hero => (
                             <button
                                 key={hero.id}

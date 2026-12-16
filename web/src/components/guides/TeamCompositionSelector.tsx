@@ -5,6 +5,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { useQuery } from '@tanstack/react-query';
 import { useTranslations } from '@/hooks/useTranslations';
+import { EMPTY_PICKER_FILTERS, PickerFilters, hasActivePickerFilters, matchesPickerFilters, type PickerFilterValues } from '@/components/ui/PickerFilters';
 import { Input } from '@/components/ui/input';
 import { buildApi } from '@/lib/api';
 import { ELEMENT_IMAGES } from '@/lib/heroAssets';
@@ -18,6 +19,8 @@ interface HeroData {
     name: string;
     slug: string;
     element?: string;
+    class?: string;
+    rarity?: number;
     image_url?: string;
 }
 
@@ -108,6 +111,7 @@ function BuildPicker({ hero, value, onChange, disabled }: { hero: HeroData; valu
 export function TeamCompositionSelector({ teams, onChange, availableHeroes, disabled = false }: TeamCompositionSelectorProps) {
     const { t } = useTranslations();
     const [heroSearch, setHeroSearch] = useState('');
+    const [heroFilters, setHeroFilters] = useState<PickerFilterValues>(EMPTY_PICKER_FILTERS);
     const [activeTeamIndex, setActiveTeamIndex] = useState<number | null>(null);
     const [showHeroDropdown, setShowHeroDropdown] = useState(false);
     const dropdownRef = useRef<HTMLDivElement>(null);
@@ -151,7 +155,11 @@ export function TeamCompositionSelector({ teams, onChange, availableHeroes, disa
     };
 
     const getHeroData = (heroId: number) => availableHeroes.find((h) => h.id === heroId);
-    const filteredHeroes = availableHeroes.filter((hero) => hero.name.toLowerCase().includes(heroSearch.toLowerCase()));
+    const filteredHeroes = availableHeroes.filter(
+        (hero) => hero.name.toLowerCase().includes(heroSearch.toLowerCase()) && matchesPickerFilters(hero, heroFilters),
+    );
+    // Without filters only the first 20 matches; with a filter, every match
+    const shownHeroes = hasActivePickerFilters(heroFilters) ? filteredHeroes : filteredHeroes.slice(0, 20);
 
     return (
         <div className="space-y-4">
@@ -263,9 +271,15 @@ export function TeamCompositionSelector({ teams, onChange, availableHeroes, disa
                                             className="bg-e7-dark/50 border-cyan-500/20 text-white"
                                             disabled={disabled}
                                         />
-                                        {showHeroDropdown && activeTeamIndex === teamIndex && filteredHeroes.length > 0 && (
-                                            <div className="absolute z-40 w-full mt-1 bg-e7-dark border border-e7-gold/30 rounded-lg shadow-xl max-h-60 overflow-y-auto">
-                                                {filteredHeroes.slice(0, 20).map((hero) => (
+                                        {showHeroDropdown && activeTeamIndex === teamIndex && (
+                                            <div className="absolute z-40 w-full mt-1 bg-e7-dark border border-e7-gold/30 rounded-lg shadow-xl max-h-80 overflow-y-auto">
+                                                <div className="sticky top-0 z-10 bg-e7-dark pt-2 border-b border-e7-gold/10">
+                                                    <PickerFilters value={heroFilters} onChange={setHeroFilters} showElement />
+                                                </div>
+                                                {shownHeroes.length === 0 && (
+                                                    <p className="px-4 py-3 text-sm text-gray-400">{t('heroes.noResults', 'No heroes found')}</p>
+                                                )}
+                                                {shownHeroes.map((hero) => (
                                                     <button
                                                         key={hero.id}
                                                         type="button"

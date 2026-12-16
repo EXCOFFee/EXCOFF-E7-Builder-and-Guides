@@ -1,5 +1,6 @@
 {
     "common": {
+        "universal": "공용",
         "skipToContent": "본문으로 건너뛰기",
         "appName": "EpicSevenHub",
         "appSubtitle": "E7 빌드 & 가이드",
