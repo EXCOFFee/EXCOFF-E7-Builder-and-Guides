@@ -354,6 +354,7 @@ select:focus {
 .hero-sheet[data-element="earth"] { --el: #5dbb63; }
 .hero-sheet[data-element="light"] { --el: #e8c35a; }
 .hero-sheet[data-element="dark"] { --el: #9a6be0; }
+.hero-sheet[data-element="aether"] { --el: #9db4ff; }
 
 .hero-sheet__halo {
   background:

@@ -173,7 +173,8 @@
         "ice": "Gelo",
         "earth": "Terra",
         "light": "Luz",
-        "dark": "Trevas"
+        "dark": "Trevas",
+        "aether": "Éter"
     },
     "classes": {
         "knight": "Cavaleiro",

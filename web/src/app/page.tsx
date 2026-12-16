@@ -18,6 +18,7 @@ const ELEMENTS = [
     ['earth', '#5dbb63', '/images/elements/ElementEarth.png'],
     ['light', '#e8c35a', '/images/elements/ElementLight.png'],
     ['dark', '#9a6be0', '/images/elements/ElementDark.png'],
+    ['aether', '#9db4ff', '/images/elements/ElementAether.png'],
 ] as const;
 
 interface RecentBuild {
@@ -188,7 +189,7 @@ export default async function Home() {
                             </p>
                             <ul className="flex h-2.5 overflow-hidden rounded-full" aria-hidden>
                                 {ELEMENTS.map(([el, color]) => (
-                                    <li key={el} style={{ flexGrow: counts[el], background: color }} />
+                                    <li key={el} style={{ flexGrow: counts[el], minWidth: counts[el] ? 6 : 0, background: color }} />
                                 ))}
                             </ul>
                             <ul className="mt-3 flex flex-wrap gap-x-5 gap-y-2">

@@ -173,7 +173,8 @@
         "ice": "Ice",
         "earth": "Earth",
         "light": "Light",
-        "dark": "Dark"
+        "dark": "Dark",
+        "aether": "Aether"
     },
     "classes": {
         "knight": "Knight",

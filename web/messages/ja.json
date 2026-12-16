@@ -173,7 +173,8 @@
         "ice": "氷",
         "earth": "地",
         "light": "光",
-        "dark": "闇"
+        "dark": "闇",
+        "aether": "エーテル"
     },
     "classes": {
         "knight": "ナイト",
