@@ -8,6 +8,7 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { useTranslations } from '@/hooks/useTranslations';
+import { useFileDrop } from '@/hooks/useFileDrop';
 import { useRequireAuth } from '@/hooks/useAuth';
 import { useNavigateFresh } from '@/hooks/useNavigateFresh';
 import { previewUrl } from '@/lib/objectUrl';
@@ -68,6 +69,7 @@ export default function CreateGuildPostPage() {
     const [imageUrls, setImageUrls] = useState<string[]>([]);
     const [newImageUrl, setNewImageUrl] = useState('');
     const [imageFiles, setImageFiles] = useState<File[]>([]);
+    const imageDrop = useFileDrop({ onFiles: (files) => setImageFiles((prev) => [...prev, ...files].slice(0, 5)) });
 
     // Anonymous option
     const [isAnonymous, setIsAnonymous] = useState(false);
@@ -312,7 +314,8 @@ export default function CreateGuildPostPage() {
 
                                 {/* File Upload */}
                                 <div
-                                    className="border-2 border-dashed border-e7-gold/30 rounded-lg p-4 text-center hover:border-e7-gold/50 transition-colors cursor-pointer mb-3"
+                                    {...imageDrop.dropProps}
+                                    className={`border-2 border-dashed rounded-lg p-4 text-center transition-colors cursor-pointer mb-3 ${imageDrop.isDragging ? 'border-e7-gold bg-e7-gold/10' : 'border-e7-gold/30 hover:border-e7-gold/50'}`}
                                     onClick={() => document.getElementById('guild-image-upload')?.click()}
                                 >
                                     <input
@@ -327,7 +330,7 @@ export default function CreateGuildPostPage() {
                                         }}
                                     />
                                     <div className="text-gray-400">
-                                        📷 {t('guilds.clickToUpload', 'Click to upload images')}
+                                        📷 {t('guilds.clickToUpload', 'Click or drag images here')}
                                     </div>
                                 </div>
 

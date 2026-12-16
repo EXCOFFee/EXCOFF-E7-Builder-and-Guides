@@ -9,6 +9,7 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { useQuery } from '@tanstack/react-query';
 import { heroApi } from '@/lib/api';
 import { useTranslations } from '@/hooks/useTranslations';
+import { useFileDrop } from '@/hooks/useFileDrop';
 import { TeamCompositionSelector, Team } from '@/components/guides/TeamCompositionSelector';
 import { teamsProblem } from '@/components/guides/teamTypes';
 import { useRequireAuth } from '@/hooks/useAuth';
@@ -51,6 +52,7 @@ export default function CreateGuidePage() {
     const [content, setContent] = useState('');
     const [videoUrl, setVideoUrl] = useState('');
     const [images, setImages] = useState<File[]>([]);
+    const imageDrop = useFileDrop({ onFiles: (files) => setImages((prev) => [...prev, ...files].slice(0, 5)) });
 
     // Team compositions state (replaces old recommended heroes/artifacts)
     const [teams, setTeams] = useState<Team[]>([]);
@@ -239,7 +241,8 @@ export default function CreateGuidePage() {
                                     {t('guides.imagesOptional', 'Images (optional)')}
                                 </label>
                                 <div
-                                    className="border-2 border-dashed border-e7-gold/30 rounded-lg p-4 text-center hover:border-e7-gold/50 transition-colors cursor-pointer"
+                                    {...imageDrop.dropProps}
+                                    className={`border-2 border-dashed rounded-lg p-4 text-center transition-colors cursor-pointer ${imageDrop.isDragging ? 'border-e7-gold bg-e7-gold/10' : 'border-e7-gold/30 hover:border-e7-gold/50'}`}
                                     onClick={() => document.getElementById('image-upload')?.click()}
                                 >
                                     <input
@@ -254,7 +257,7 @@ export default function CreateGuidePage() {
                                         }}
                                     />
                                     <div className="text-gray-400">
-                                        📷 {t('guidesCreate.clickToUpload', 'Click to upload images')}
+                                        📷 {t('guidesCreate.clickToUpload', 'Click or drag images here')}
                                     </div>
                                     <p className="text-xs text-gray-400 mt-1">
                                         {t('guidesCreate.maxImages', 'Maximum 5 images (JPEG, PNG, GIF, WebP)')}
