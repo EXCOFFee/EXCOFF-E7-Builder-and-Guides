@@ -243,7 +243,7 @@ class GenerateArtifactTranslations extends Command
             "XVIII. The Moon" => "XVIII. La Luna",
             "XIX. The Sun" => "XIX. El Sol",
             "Tome of Life's End" => "Tomo del Fin de la Vida",
-            "Ritual of Sealing Flames" => "Ritual de Llamas Selladoras",
+            "Ritual of Sealing Flames" => "Rito de Contención Ígnea",
             "Axe of Heavenly Mandate" => "Hacha del Mandato Celestial",
             "Biting Wind Star" => "Estrella del Viento Cortante",
             "Bloodbead Dagger" => "Daga de Cuentas de Sangre",

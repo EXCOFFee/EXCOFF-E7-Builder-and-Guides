@@ -331,7 +331,13 @@ const heroTranslationsZh: Record<string, string> = {
     "Zahhak": "扎哈克"
 };
 
+// Spanish: the game localizes only a few hero names; the rest stay as the English name
+const heroTranslationsEs: Record<string, string> = {
+    "Beehoo": "Bihu"
+};
+
 const heroTranslations: Record<string, Record<string, string>> = {
+    es: heroTranslationsEs,
     ko: heroTranslationsKo,
     ja: heroTranslationsJa,
     zh: heroTranslationsZh,
@@ -339,8 +345,8 @@ const heroTranslations: Record<string, Record<string, string>> = {
 
 /**
  * Hook to translate hero names based on current locale
- * For Asian languages (ko, ja, zh), returns translated names
- * For other languages (en, es, pt), returns original English names
+ * For es, ko, ja and zh, returns the translated name when one exists
+ * For other languages (en, pt), returns original English names
  */
 export function useHeroTranslations() {
     const { locale } = useTranslations();
@@ -348,14 +354,13 @@ export function useHeroTranslations() {
     const translateHeroName = useMemo(() => {
         return (englishName: string): string => {
             if (!englishName) return '';
-            // Only translate for Asian languages
-            if (locale === 'ko' || locale === 'ja' || locale === 'zh') {
+            if (locale === 'es' || locale === 'ko' || locale === 'ja' || locale === 'zh') {
                 const translations = heroTranslations[locale];
                 if (translations && translations[englishName]) {
                     return translations[englishName];
                 }
             }
-            // Return original name for en, es, pt or if no translation found
+            // Return original name for en, pt or if no translation found
             return englishName;
         };
     }, [locale]);

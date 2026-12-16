@@ -104,4 +104,21 @@ class ArtifactApiTest extends TestCase
         $response->assertStatus(200)
             ->assertJsonPath('name', 'Test Artifact');
     }
+
+    public function test_ritual_of_sealing_flames_migration_sets_official_spanish_name(): void
+    {
+        Artifact::factory()->create([
+            'name' => 'Ritual of Sealing Flames',
+            'slug' => 'ritual-of-sealing-flames',
+            'name_es' => 'Ritual de Llamas Selladoras',
+        ]);
+
+        $migration = require database_path('migrations/2026_12_16_000000_fix_ritual_of_sealing_flames_es_name.php');
+        $migration->up();
+
+        $this->assertSame(
+            'Rito de Contención Ígnea',
+            Artifact::where('slug', 'ritual-of-sealing-flames')->value('name_es')
+        );
+    }
 }
