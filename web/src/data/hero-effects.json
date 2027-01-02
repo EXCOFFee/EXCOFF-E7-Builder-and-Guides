@@ -712,6 +712,18 @@
       ]
     }
   },
+  "Azure Blood Ravi": {
+    "S2": {
+      "buffs": [
+        "stic_cri_up",
+        "stic_cridmg_up",
+        "stic_att_inc",
+        "stic_att_up2",
+        "stic_pen_up2"
+      ],
+      "debuffs": []
+    }
+  },
   "Baal & Sezan": {
     "S1": {
       "buffs": [],
@@ -4064,6 +4076,28 @@
       ]
     }
   },
+  "Nil": {
+    "S1": {
+      "buffs": [],
+      "debuffs": [
+        "stic_venom"
+      ]
+    },
+    "S2": {
+      "buffs": [],
+      "debuffs": [
+        "stic_poisonmist_aura"
+      ]
+    },
+    "S3": {
+      "buffs": [
+        "stic_acc_up"
+      ],
+      "debuffs": [
+        "stic_fear"
+      ]
+    }
+  },
   "Notos": {
     "S1": {
       "buffs": [],
@@ -4286,6 +4320,17 @@
       "debuffs": [
         "stic_blind",
         "stic_buf_impossible"
+      ]
+    }
+  },
+  "Psyche": {
+    "S3": {
+      "buffs": [
+        "stic_transcendent_aura"
+      ],
+      "debuffs": [
+        "stic_blind",
+        "stic_provoke"
       ]
     }
   },
