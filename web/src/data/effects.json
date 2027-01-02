@@ -575,6 +575,12 @@
     "type": "buff",
     "icon": "stic_penres_up.png"
   },
+  "stic_poisonmist_aura": {
+    "name": "Poison Mist (Unique Effect)",
+    "description": "At the start of the turn, receives damage equivalent to 5% of max Health, and decreases Attack by 10%. The Attack decrease effect can stack up to 4 times.",
+    "type": "debuff",
+    "icon": "stic_poisonmist_aura.png"
+  },
   "stic_possession_keep": {
     "name": "Possession (Undispellable)",
     "description": "Increases Attack by 25%. Counterattacks when suffering a critical hit.",
@@ -844,6 +850,12 @@
     "description": "After attacking with a basic skill, if it is a Single Attack, deals additional damage to the target proportional to damage dealt. Torrent is dispelled after attacking.\nAdditional damage 70% of the damage dealt. Dispelled after a single target attack.",
     "type": "buff",
     "icon": "stic_torrent_keep.png"
+  },
+  "stic_transcendent_aura": {
+    "name": "Transcendent (Unique Effect)",
+    "description": "Increases Critical Hit Chance and Critical Hit Damage to the max. When attacked, counterattacks.",
+    "type": "buff",
+    "icon": "stic_transcendent_aura.png"
   },
   "stic_trauma_aura": {
     "name": "Trauma (Unique Effect)",
